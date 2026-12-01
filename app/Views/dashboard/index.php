@@ -1,0 +1,16 @@
+<?php require __DIR__ . '/../layouts/cabecalho.php'; ?>
+<p class="breadcrumb">PCP <span>/</span> Visão geral</p>
+<div class="page-heading"><div><h1>Visão geral do PCP</h1><p>Uma visão conectada para acompanhar o controle de insumos.</p></div><button class="button secondary" data-open-dialog="sobre-painel"><?= \Cogran\Core\View::icon('info') ?>Sobre o painel</button></div>
+<section class="welcome-card"><div><span class="eyebrow">SEU ESPAÇO DE TRABALHO</span><h2>Bem-vindo, <?= $e($user->nome) ?>.</h2><p>Organização e rastreabilidade em cada etapa.</p></div><div class="welcome-symbol" aria-hidden="true"><?= \Cogran\Core\View::icon('box') ?></div></section>
+<div class="section-heading"><h2>Acompanhamento operacional</h2><span class="badge neutral">Indicadores em desenvolvimento</span></div>
+<section class="metric-grid" aria-label="Disponibilidade dos indicadores">
+  <?php foreach ([['box','Estoque de insumos','Posição e disponibilidade'],['arrow','Movimentações','Entradas e saídas'],['check','Inventários','Contagens e divergências'],['chart','Consumo','Estimado e efetivo']] as [$icon,$label,$description]): ?>
+  <article class="card metric"><div class="metric-label"><?= $e($label) ?><span class="metric-icon"><?= \Cogran\Core\View::icon($icon) ?></span></div><strong class="metric-value" aria-label="Indisponível">—</strong><p><?= $e($description) ?></p><span class="metric-status">Ainda indisponível</span></article>
+  <?php endforeach; ?>
+</section>
+<div class="dashboard-columns">
+  <section class="card"><div class="card-heading horizontal"><div><h2>Movimentações recentes</h2><p>Histórico operacional</p></div><span class="badge neutral">Em desenvolvimento</span></div><div class="table-scroll"><table><caption class="sr-only">Movimentações recentes ainda indisponíveis</caption><thead><tr><th>Insumo</th><th>Tipo</th><th>Quantidade</th><th>Data</th></tr></thead><tbody><tr><td colspan="4"><div class="empty-state"><?= \Cogran\Core\View::icon('arrow') ?><h3>O histórico estará aqui</h3><p>As movimentações serão exibidas quando este módulo estiver disponível.</p></div></td></tr></tbody></table></div></section>
+  <section class="card account-card"><div class="card-heading"><h2>Seu acesso</h2><p>Informações da conta atual</p></div><div class="account-detail"><span>Perfil</span><strong><?= $e($user->cargo) ?></strong></div><div class="account-detail"><span>Escopo do painel</span><strong><?= $e(['REDUZIDO'=>'Reduzido','CONSUMO'=>'Consumo','PROPRIAS'=>'Registros próprios','PARAMETROS'=>'Parâmetros'][$scope ?? ''] ?? 'Completo') ?></strong></div><a class="button secondary full-width" href="<?= $e($basePath) ?>/alterar-senha"><?= \Cogran\Core\View::icon('lock') ?>Alterar minha senha</a></section>
+</div>
+<dialog id="sobre-painel" class="modal"><div class="modal-body"><span class="modal-icon"><?= \Cogran\Core\View::icon('info') ?></span><h2>Seu painel está tomando forma</h2><p>Esta primeira versão disponibiliza o acesso seguro à sua área de trabalho. Os indicadores e o histórico operacional serão integrados nas próximas etapas.</p><p>Os dados exibidos respeitarão as permissões e o escopo do seu perfil.</p><form method="dialog"><button class="button primary">Entendi</button></form></div></dialog>
+<?php require __DIR__ . '/../layouts/rodape.php'; ?>

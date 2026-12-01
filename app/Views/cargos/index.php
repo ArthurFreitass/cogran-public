@@ -1,0 +1,14 @@
+<?php require __DIR__.'/../layouts/cabecalho.php'; ?>
+<p class="breadcrumb">Administração <span>/</span> Cargos</p>
+<div class="page-heading"><div><h1>Gestão de cargos</h1><p>Configure os acessos de cada cargo.</p></div><a class="button primary" href="<?= $e($basePath) ?>/cargos/novo">Criar cargo</a></div>
+<?php $notice=$_SESSION['cargo_notice']??null;unset($_SESSION['cargo_notice']);if(is_string($notice)): ?><div class="feedback" role="status"><?= $e($notice) ?></div><?php endif; ?>
+<section class="card users-card" aria-label="Cargos cadastrados">
+<div class="users-card-heading"><h2>Cargos cadastrados</h2><span class="badge neutral"><?= (int)$total ?> resultado(s)</span></div>
+<form class="user-filters" method="get" action="<?= $e($basePath) ?>/cargos"><div class="field"><label for="q">Nome do cargo</label><div class="input-wrap"><input id="q" name="q" maxlength="60" value="<?= $e($search) ?>" placeholder="Pesquisar cargos"></div></div><div class="filter-actions"><button class="button primary" type="submit">Pesquisar</button><a class="button secondary" href="<?= $e($basePath) ?>/cargos">Limpar</a></div></form>
+<div class="table-scroll" role="region" aria-label="Resultados de cargos" tabindex="0"><table><caption class="sr-only">Cargos, vínculos e permissões</caption><thead><tr><th scope="col">Cargo</th><th scope="col">Descrição</th><th scope="col">Estado</th><th scope="col">Usuários</th><th scope="col">Permissões</th><th scope="col">Ações</th></tr></thead><tbody>
+<?php foreach($items as $item): ?><tr><td><?= $e($item['nome']) ?></td><td><?= $e($item['descricao']??'') ?></td><td><span class="badge <?= $item['ativo']?'':'neutral' ?>"><?= $item['ativo']?'Ativo':'Inativo' ?></span></td><td><?= (int)$item['usuarios'] ?> (<?= (int)$item['usuarios_ativos'] ?> ativos)</td><td><?= (int)$item['permissoes'] ?></td><td><?php if($item['canEdit']): ?><a class="button secondary" href="<?= $e($basePath) ?>/cargos/editar?id=<?= (int)$item['id'] ?>">Editar</a> <a class="button secondary" href="<?= $e($basePath) ?>/cargos/clonar?id=<?= (int)$item['id'] ?>">Clonar</a><?php endif; ?><?php if($item['canDeactivate']): ?> <a class="button secondary" href="<?= $e($basePath) ?>/cargos/inativar?id=<?= (int)$item['id'] ?>">Inativar</a><?php endif; ?></td></tr><?php endforeach; ?>
+<?php if(!$items): ?><tr><td colspan="6"><p class="empty-state">Nenhum cargo encontrado.</p></td></tr><?php endif; ?>
+</tbody></table></div>
+<nav class="user-pagination" aria-label="Paginação de cargos"><span>Página <?= (int)$page ?> de <?= (int)$pages ?></span><div><?php foreach(['Anterior'=>$page-1,'Próxima'=>$page+1] as $label=>$p): if($p>=1&&$p<=$pages): ?><a class="button secondary" href="<?= $e($basePath) ?>/cargos?<?= $e(http_build_query(['q'=>$search,'pagina'=>$p])) ?>"><?= $label ?></a><?php endif; endforeach; ?></div></nav>
+</section>
+<?php require __DIR__.'/../layouts/rodape.php'; ?>

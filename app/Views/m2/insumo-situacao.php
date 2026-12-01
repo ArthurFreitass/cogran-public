@@ -1,0 +1,9 @@
+<?php require __DIR__.'/../layouts/cabecalho.php';$off=(bool)$target['ativo']; ?>
+<p class="breadcrumb"><a href="<?= $e($basePath) ?>/insumos/consulta">Consultar insumos</a> <span>/</span> Situação</p><div class="page-heading"><div><h1><?= $off?'Desativar':'Reativar' ?> insumo</h1><p><?= $e($target['codigo'].' · '.$target['nome']) ?></p></div></div>
+<section class="card user-form-card m2-form"><div class="card-heading"><h2>Confirmação da situação</h2><p>Desativação exige saldo zero e ausência de ajuste pendente. Não exclui movimentos nem histórico.</p></div>
+<?php if(isset($error)): ?><div class="feedback error" role="alert"><?= $e($error) ?></div><?php endif; ?>
+<form method="post" action="<?= $e($basePath) ?>/insumos/situacao?id=<?= (int)$target['id'] ?>" data-loading-form data-m2-confirm><input type="hidden" name="_csrf" value="<?= $e(\Cogran\Middleware\CsrfMiddleware::token()) ?>"><input type="hidden" name="_versao" value="<?= $e($version) ?>"><input type="hidden" name="acao" value="<?= $off?'desativar':'ativar' ?>">
+<?php if($off): ?><div class="field"><label for="motivo">Motivo *</label><textarea id="motivo" name="motivo" required rows="3" maxlength="255"><?= $e((string)($values['motivo']??'')) ?></textarea></div><?php endif; ?>
+<div class="field"><label for="confirmar"><input id="confirmar" name="confirmar" type="checkbox" value="1" required> Confirmo a alteração de situação.</label></div><button class="button primary" type="submit"><?= $off?'Desativar':'Reativar' ?></button></form>
+<dialog class="role-confirm" data-m2-dialog aria-labelledby="m2-dialog-title"><h2 id="m2-dialog-title"><?= $off?'Desativar':'Reativar' ?> insumo?</h2><p>O histórico será preservado.</p><button type="button" class="button secondary" data-m2-cancel>Voltar</button> <button type="button" class="button primary" data-m2-accept>Confirmar</button></dialog></section>
+<?php require __DIR__.'/../layouts/rodape.php'; ?>

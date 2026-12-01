@@ -1,0 +1,86 @@
+<?php
+declare(strict_types=1);
+// Somente o runner MariaDB verificado inclui este arquivo. Não lê configuração real.
+if(PHP_SAPI!=='cli'){http_response_code(404);exit;}
+
+function verificarSchemaM4(PDO $p,array $options,array $before,callable $check,callable $reject,callable $create,int $admin,int $operator,int $category,int $unit,int $cause,string $key,array $policy): void
+{
+    $identity=$p->query('SELECT DATABASE() banco,@@port porta,@@datadir diretorio')->fetch();
+    if($identity['banco']!=='cogran_m4_teste'||(int)$identity['porta']===3306||(int)$identity['porta']!==(int)$options['port']||strcasecmp((string)realpath($identity['diretorio']),(string)realpath($options['datadir']))!==0)throw new RuntimeException('Verificação estrutural exige sandbox identificado.');
+    $run=static function(string $sql,array $args=[])use($p):int{$s=$p->prepare($sql);$s->execute($args);return (int)$p->lastInsertId();};
+    $one=static function(string $sql,array $args=[])use($p):array{$s=$p->prepare($sql);$s->execute($args);return $s->fetch()?:[];};
+    $probe=static function(callable $f)use($p){$p->beginTransaction();try{return $f();}finally{if($p->inTransaction())$p->rollBack();}};
+    $nativeError=static function(callable $f,$driver,string $label)use($check):void{try{$f();}catch(PDOException $e){$actual=(int)($e->errorInfo[1]??0);$expected=is_array($driver)?$driver:[$driver];$check(in_array($actual,$expected,true),$label.' (driver recebido '.$actual.', esperado '.implode('/',$expected).')');return;}throw new RuntimeException($label.' não recusado.');};
+
+    $after=[];foreach($p->query('SELECT TRIGGER_NAME,ACTION_STATEMENT FROM information_schema.TRIGGERS WHERE TRIGGER_SCHEMA=DATABASE()')->fetchAll() as $r)$after[$r['TRIGGER_NAME']]=$r['ACTION_STATEMENT'];
+    foreach($before as $r)if($r['TRIGGER_NAME']!=='trg_ajuste_update')$check(isset($after[$r['TRIGGER_NAME']])&&str_replace("\r\n","\n",$r['ACTION_STATEMENT'])===str_replace("\r\n","\n",$after[$r['TRIGGER_NAME']]),'Trigger preexistente preservado: '.$r['TRIGGER_NAME']);
+    $check(isset($after['trg_ajuste_update'])&&str_contains($after['trg_ajuste_update'],"OLD.situacao='PENDENTE'")&&str_contains($after['trg_ajuste_update'],"NEW.situacao IN('APROVADO','REJEITADO')"),'Substituição mantém proibição de editar decisão e restringe pendentes');
+    $fk=$p->query("SELECT CONSTRAINT_NAME,COLUMN_NAME,REFERENCED_TABLE_NAME,REFERENCED_COLUMN_NAME FROM information_schema.KEY_COLUMN_USAGE WHERE TABLE_SCHEMA=DATABASE() AND CONSTRAINT_NAME IN('fk_m4_item_custo','fk_m4_divergencia_contagem') ORDER BY CONSTRAINT_NAME,ORDINAL_POSITION")->fetchAll();
+    $check(count($fk)===4&&array_column($fk,'REFERENCED_TABLE_NAME')===['contagem_fisica','contagem_fisica','insumo_custo','insumo_custo'],'Duas FKs compostas instaladas efetivamente');
+    $column=$one("SELECT NUMERIC_PRECISION,NUMERIC_SCALE FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='divergencia' AND COLUMN_NAME='percentual_divergencia'");$check((int)$column['NUMERIC_PRECISION']===21&&(int)$column['NUMERIC_SCALE']===4,'Percentual ampliado sem redução da escala');
+    $column=$one("SELECT NUMERIC_PRECISION,NUMERIC_SCALE FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='divergencia' AND COLUMN_NAME='valor_divergencia'");$check((int)$column['NUMERIC_PRECISION']===30&&(int)$column['NUMERIC_SCALE']===2,'Valor ampliado sem redução da escala');
+
+    $shell=static function(?string $hash=null)use($run,$admin):int{return $run("INSERT INTO inventario(tipo,situacao,escopo_tipo,data_hora_corte,criado_por_id,criado_em,chave_abertura) VALUES('QUINZENAL','ABERTO','LISTA',UTC_TIMESTAMP(),?,UTC_TIMESTAMP(),?)",[$admin,$hash]);};
+    $to=static function(int $id,string $state,bool $conclusion=true)use($run,$admin):void{$run('UPDATE inventario SET situacao=?,concluido_por_id=?,concluido_em=? WHERE id=?',[$state,$conclusion?$admin:null,$conclusion?gmdate('Y-m-d H:i:s'):null,$id]);};
+    $opened=$shell(str_repeat('a',64));
+    $nativeError(fn()=>$shell(str_repeat('a',64)),1062,'UNIQUE da chave de abertura');
+    $reject(fn()=>$to($opened,'ENCERRADO'),PDOException::class,'ABERTO não pode ir direto para ENCERRADO');
+    $reject(fn()=>$to($opened,'EM_CONTAGEM'),PDOException::class,'Início não pode ter dados de conclusão');
+    $to($opened,'EM_CONTAGEM',false);$check($one('SELECT situacao FROM inventario WHERE id=?',[$opened])['situacao']==='EM_CONTAGEM','ABERTO para EM_CONTAGEM permitido');
+    $reject(fn()=>$to($opened,'ABERTO',false),PDOException::class,'EM_CONTAGEM não retrocede');
+    $reject(fn()=>$to($opened,'ENCERRADO',false),PDOException::class,'Encerramento exige responsável e horário');
+    $to($opened,'ENCERRADO');$check($one('SELECT situacao FROM inventario WHERE id=?',[$opened])['situacao']==='ENCERRADO','EM_CONTAGEM para ENCERRADO permitido');
+    foreach(['ABERTO','EM_CONTAGEM','CANCELADO','ENCERRADO'] as $state)$reject(fn()=>$to($opened,$state),PDOException::class,'ENCERRADO imutável: '.$state);
+    foreach([false,true] as $started){$cancelled=$shell();if($started)$to($cancelled,'EM_CONTAGEM',false);$to($cancelled,'CANCELADO');$check($one('SELECT situacao FROM inventario WHERE id=?',[$cancelled])['situacao']==='CANCELADO','Cancelamento de estado ativo permitido');foreach(['ABERTO','EM_CONTAGEM','ENCERRADO'] as $state)$reject(fn()=>$to($cancelled,$state),PDOException::class,'CANCELADO não reabre: '.$state);}
+
+    $iv=new \Cogran\Services\InventarioService($p,$policy);$adj=new \Cogran\Services\AjusteService($p,$policy);$m3=new \Cogran\Services\MovimentacaoService($p,$policy);
+    $item=$create('M4-PRE-REF');$other=$create('M4-PRE-OUTRO');$date=(new DateTimeImmutable('now',new DateTimeZone('UTC')))->setTimezone(new DateTimeZone('America/Sao_Paulo'))->format('Y-m-d');
+    $cost=$run('INSERT INTO insumo_custo(insumo_id,custo_unitario,vigencia_inicio,usuario_id) VALUES(?,?,?,?)',[$item,'2.5000',$date,$admin]);
+    // Datas distintas evitam que a UNIQUE original mascare o teste da nova FK.
+    $previousDate=(new DateTimeImmutable($date))->modify('-1 day')->format('Y-m-d');$otherCost=$run('INSERT INTO insumo_custo(insumo_id,custo_unitario,vigencia_inicio,usuario_id) VALUES(?,?,?,?)',[$other,'3.0000',$previousDate,$admin]);
+    $inventory=$iv->open($admin,openM4($iv,$admin,$item,$key),$key);$snapshot=$one('SELECT * FROM inventario_item WHERE inventario_id=?',[$inventory]);$check((int)$snapshot['custo_id_corte']===$cost&&$snapshot['custo_unitario_corte']==='2.5000','RF024 captura custo e vínculo composto válido');
+    $f=$m3->form($admin,$item,$key);$m3->entry($admin,['_versao'=>$f['version'],'confirmar'=>'1','insumo_id'=>(string)$item,'quantidade'=>'1','ocorrencia'=>$f['localNow'],'documento'=>'PRE-POS-CORTE'],$key);
+    $check($one('SELECT saldo_virtual_corte,movimento_corte_id FROM inventario_item WHERE id=?',[$snapshot['id']])===['saldo_virtual_corte'=>'5.0000','movimento_corte_id'=>$snapshot['movimento_corte_id']],'Entrada posterior não altera snapshot/âncora');
+    $probeInventory=$shell();$template=$snapshot;unset($template['id']);$template['inventario_id']=$probeInventory;
+    $insertItem=static function(array $changes)use($run,$template):int{$data=array_replace($template,$changes);return $run('INSERT INTO inventario_item('.implode(',',array_keys($data)).') VALUES('.implode(',',array_fill(0,count($data),'?')).')',array_values($data));};
+    $reject(fn()=>$probe(fn()=>$insertItem([])),PDOException::class,'Nova fotografia rejeita âncora antiga do mesmo insumo');
+    $last=(int)$one('SELECT MAX(id) id FROM movimentacao WHERE insumo_id=?',[$item])['id'];$valid=['movimento_corte_id'=>$last,'saldo_virtual_corte'=>'6.0000'];
+    $check($probe(fn()=>$insertItem($valid))>0,'Nova fotografia com última âncora válida');
+    foreach([null,0,4294967295,(int)$one('SELECT MAX(id) id FROM movimentacao WHERE insumo_id=?',[$other])['id']] as $anchor)$reject(fn()=>$probe(fn()=>$insertItem(array_replace($valid,['movimento_corte_id'=>$anchor]))),PDOException::class,'Âncora nula/zero/órfã/outro insumo recusada');
+    foreach([['custo_id_corte'=>4294967295],['custo_id_corte'=>$otherCost,'custo_unitario_corte'=>'3.0000'],['custo_id_corte'=>null],['custo_unitario_corte'=>null],['custo_unitario_corte'=>'9.0000']] as $bad)$reject(fn()=>$probe(fn()=>$insertItem(array_replace($valid,$bad))),PDOException::class,'Custo órfão/incompatível ou valor não correspondente recusado');
+    $nativeError(fn()=>$run('DELETE FROM insumo_custo WHERE id=?',[$cost]),1451,'FK impede apagar custo referenciado');
+    $nativeError(fn()=>$run('UPDATE insumo_custo SET insumo_id=? WHERE id=?',[$other,$cost]),1451,'FK impede transferir versão de custo para outro insumo');
+    $zero=$run('INSERT INTO insumo(codigo,nome,categoria_id,unidade_medida_id,ativo,criado_em) VALUES(?,?,?,?,1,UTC_TIMESTAMP())',['M4-PRE-ZERO','Material sintético sem livro',$category,$unit]);$zeroInventory=$iv->open($admin,openM4($iv,$admin,$zero,$key),$key);$z=$one('SELECT saldo_virtual_corte,movimento_corte_id,custo_id_corte,custo_unitario_corte FROM inventario_item WHERE inventario_id=?',[$zeroInventory]);
+    $check($z['saldo_virtual_corte']==='0.0000'&&(int)$z['movimento_corte_id']===0&&$z['custo_id_corte']===null&&$z['custo_unitario_corte']===null,'Âncora zero e ausência de custo continuam válidas');
+    $f=$iv->countForm($admin,$zeroInventory,$key);$zeroItem=(int)$f['items'][0]['id'];$iv->count($admin,$zeroInventory,['_versao'=>$f['version'],'contagens'=>[(string)$zeroItem=>['quantidade'=>'0','observacao'=>'Teste sintético']]],$key);$otherCount=(int)$one('SELECT id FROM contagem_fisica WHERE inventario_item_id=?',[$zeroItem])['id'];
+    for($n=0;$n<2;$n++){$f=$iv->countForm($admin,$inventory,$key);$itemId=(int)$f['items'][0]['id'];$iv->count($admin,$inventory,['_versao'=>$f['version'],'contagens'=>[(string)$itemId=>['quantidade'=>'4','observacao'=>'Teste sintético']]],$key);}
+    foreach([4294967295,$otherCount] as $reference)$reject(fn()=>$probe(fn()=>$run("INSERT INTO divergencia(inventario_item_id,classificacao_tolerancia,diferenca_quantidade,contagem_referencia_id) VALUES(?,'FORA','-1.0000',?)",[$itemId,$reference])),PDOException::class,'Contagem órfã ou de outro item recusada');
+    $reference=(int)$one('SELECT MAX(id) id FROM contagem_fisica WHERE inventario_item_id=?',[$itemId])['id'];
+    foreach([$otherCount,$reference] as $count){$reject(fn()=>$run('UPDATE contagem_fisica SET observacao=? WHERE id=?',['Alteração indevida',$count]),PDOException::class,'UPDATE de contagem bloqueado em estado ativo');$reject(fn()=>$run('DELETE FROM contagem_fisica WHERE id=?',[$count]),PDOException::class,'DELETE de contagem bloqueado em estado ativo');}
+    $f=$iv->closeForm($admin,$inventory,$key);$iv->close($admin,$inventory,['_versao'=>$f['version'],'confirmar'=>'1'],$key);$d=$one('SELECT id,contagem_referencia_id,valor_divergencia FROM divergencia WHERE inventario_item_id=?',[$itemId]);
+    $check((int)$d['contagem_referencia_id']===$reference&&$d['valor_divergencia']==='-2.50','RF026 conserva contagem correta e valor com novo FK/precisão');
+    $reject(fn()=>$run("UPDATE divergencia SET situacao_tratamento='TRATADA' WHERE id=?",[$d['id']]),PDOException::class,'NULL não pula diretamente para TRATADA');
+    $analysis=$iv->analysis($admin,(int)$d['id'],$key);$iv->classify($admin,(int)$d['id'],['_versao'=>$analysis['version'],'causa_divergencia_id'=>(string)$cause,'observacao'=>'Classificação sintética mantendo estado vazio'],$key);$check($one('SELECT situacao_tratamento FROM divergencia WHERE id=?',[$d['id']])['situacao_tratamento']===null,'RF027 permite classificar sem inventar tratamento');
+    $reject(fn()=>$run('UPDATE contagem_fisica SET quantidade=9 WHERE id=?',[$reference]),PDOException::class,'UPDATE de contagem bloqueado após fechamento');$reject(fn()=>$run('DELETE FROM contagem_fisica WHERE id=?',[$reference]),PDOException::class,'DELETE de contagem bloqueado após fechamento');
+    $f=$adj->newForm($operator,(int)$d['id'],null,$key);$request=$adj->request($operator,['_versao'=>$f['version'],'_operacao'=>$f['operation'],'divergencia_id'=>(string)$d['id'],'insumo_id'=>(string)$item,'quantidade'=>'-1','causa_divergencia_id'=>(string)$cause,'motivo'=>'Ensaio sintético de referência','justificativa_quantidade'=>'','confirmar'=>'1'],$key);
+    $check((int)$one('SELECT divergencia_pendente_id FROM solicitacao_ajuste WHERE id=?',[$request])['divergencia_pendente_id']===(int)$d['id'],'Coluna PERSISTENT calcula divergência pendente');
+    $reject(fn()=>$run('UPDATE divergencia SET situacao_tratamento=NULL WHERE id=?',[$d['id']]),PDOException::class,'EM_TRATAMENTO não volta para NULL');
+    $nativeError(fn()=>$run("INSERT INTO solicitacao_ajuste(divergencia_id,insumo_id,quantidade_solicitada,motivo,situacao,solicitante_id,data_hora_solicitacao) VALUES(?,?,-1,'Duplicada sintética','PENDENTE',?,UTC_TIMESTAMP())",[$d['id'],$item,$operator]),1062,'UNIQUE bloqueia segundo pedido pendente');
+    $reject(fn()=>$run('UPDATE solicitacao_ajuste SET motivo=? WHERE id=?',['Regravar pendente',$request]),PDOException::class,'Novo trigger impede edição da proposta pendente');
+    $reject(fn()=>$run("UPDATE solicitacao_ajuste SET situacao='APROVADO',aprovador_id=?,data_hora_decisao=UTC_TIMESTAMP(),quantidade_aprovada=-1 WHERE id=?",[$operator,$request]),PDOException::class,'CHECK original continua impedindo autoaprovação');
+    $reject(fn()=>$run("UPDATE solicitacao_ajuste SET situacao='REJEITADO',aprovador_id=?,data_hora_decisao=UTC_TIMESTAMP(),motivo_decisao='' WHERE id=?",[$admin,$request]),PDOException::class,'CHECK original exige motivo na rejeição');
+    $f=$adj->detail($admin,$request,$key);$adj->decide($admin,$request,['_versao'=>$f['version'],'decisao'=>'REJEITADO','quantidade'=>'','motivo_decisao'=>'Ensaio sintético','confirmar'=>'1'],$key);$check($one('SELECT divergencia_pendente_id FROM solicitacao_ajuste WHERE id=?',[$request])['divergencia_pendente_id']===null,'Índice gerado libera chave após decisão');
+    $reject(fn()=>$run('UPDATE divergencia SET situacao_tratamento=NULL WHERE id=?',[$d['id']]),PDOException::class,'TRATADA não volta para NULL');$reject(fn()=>$run("UPDATE divergencia SET situacao_tratamento='EM_TRATAMENTO' WHERE id=?",[$d['id']]),PDOException::class,'TRATADA não volta para EM_TRATAMENTO');
+    $reject(fn()=>$run('UPDATE solicitacao_ajuste SET motivo_decisao=? WHERE id=?',['Alteração de decidido',$request]),PDOException::class,'Regra preexistente de decisão imutável preservada');
+    $f=$adj->newForm($operator,null,$zero,$key);$avulsa=$adj->request($operator,['_versao'=>$f['version'],'_operacao'=>$f['operation'],'divergencia_id'=>'','insumo_id'=>(string)$zero,'quantidade'=>'+1','causa_divergencia_id'=>(string)$cause,'motivo'=>'Avulsa sintética','justificativa_quantidade'=>'Ensaio do índice com NULL','confirmar'=>'1'],$key);$check($avulsa>0,'Pedidos avulsos com NULL coexistem no índice UNIQUE');
+    $marker=str_repeat('b',64);$run("INSERT INTO solicitacao_ajuste(insumo_id,quantidade_solicitada,motivo,situacao,solicitante_id,data_hora_solicitacao,chave_solicitacao) VALUES(?,1,'Marcador sintético','PENDENTE',?,UTC_TIMESTAMP(),?)",[$zero,$operator,$marker]);$nativeError(fn()=>$run("INSERT INTO solicitacao_ajuste(insumo_id,quantidade_solicitada,motivo,situacao,solicitante_id,data_hora_solicitacao,chave_solicitacao) VALUES(?,1,'Duplicado sintético','PENDENTE',?,UTC_TIMESTAMP(),?)",[$zero,$operator,$marker]),1062,'UNIQUE da chave de solicitação');
+
+    // Limites reais DECIMAL, inclusive com o sql_mode não estrito do ambiente B.
+    $preciseUnit=$run("INSERT INTO unidade_medida(sigla,nome,casas_decimais,ativo) VALUES('TMP4','Precisão sintética',4,1)");$limitItem=$run("INSERT INTO insumo(codigo,nome,categoria_id,unidade_medida_id,ativo,criado_em) VALUES('M4-PRE-LIMITE','Limite sintético',?,?,1,UTC_TIMESTAMP())",[$category,$preciseUnit]);
+    $run('INSERT INTO insumo_custo(insumo_id,custo_unitario,vigencia_inicio,usuario_id) VALUES(?,?,?,?)',[$limitItem,'99999999999.9999',$date,$admin]);$f=$m3->form($admin,$limitItem,$key);$m3->entry($admin,['_versao'=>$f['version'],'confirmar'=>'1','insumo_id'=>(string)$limitItem,'quantidade'=>'0.0001','ocorrencia'=>$f['localNow'],'documento'=>'PRE-LIMITE-DECIMAL'],$key);
+    $limitInventory=$iv->open($admin,openM4($iv,$admin,$limitItem,$key),$key);for($n=0;$n<2;$n++){$f=$iv->countForm($admin,$limitInventory,$key);$limitInventoryItem=(int)$f['items'][0]['id'];$iv->count($admin,$limitInventory,['_versao'=>$f['version'],'contagens'=>[(string)$limitInventoryItem=>['quantidade'=>'99999999999.9999','observacao'=>'Ensaio numérico sintético']]],$key);}
+    $f=$iv->closeForm($admin,$limitInventory,$key);$iv->close($admin,$limitInventory,['_versao'=>$f['version'],'confirmar'=>'1'],$key);$limit=$one('SELECT percentual_divergencia,valor_divergencia FROM divergencia WHERE inventario_item_id=?',[$limitInventoryItem]);
+    $check($limit['percentual_divergencia']==='99999999999999800.0000','Limite percentual persistido sem truncamento');$check($limit['valor_divergencia']==='9999999999999970000000.00','Limite financeiro persistido sem truncamento');
+
+    // Falha parcial do instalador é exercitada por instalacao_limpa.php.
+}

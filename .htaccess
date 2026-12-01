@@ -1,0 +1,12 @@
+Options -Indexes
+<IfModule mod_authz_core.c>
+<FilesMatch "^(?!index\.php$).*\.(php|sql|md|json|ini|log|env|bak|pdf)$">
+Require all denied
+</FilesMatch>
+</IfModule>
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule ^(?:app|config|database|storage|scripts|tests|routes|docs|wireframe)(?:/|$) - [F,L,NC]
+RewriteRule (^|/)\. - [F,L]
+RewriteRule ^$ public/ [R=302,L]
+</IfModule>

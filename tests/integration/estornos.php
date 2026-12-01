@@ -1,0 +1,36 @@
+<?php
+declare(strict_types=1);
+if(PHP_SAPI!=='cli')exit;
+require __DIR__.'/../support/memoria_m3_integrado.php';
+use Cogran\Services\{MovimentacaoComplementarService,MovimentacaoService};
+ensaioM2Parte2('RF021 estornos',static function($check,$reject):void{
+    [$p,,$policy]=memoriaM3Integrado();$key='chave-ficticia';$s=new MovimentacaoComplementarService($p,$policy,null,static fn()=>'2026-11-19 17:00:30');
+    $reverse=static function(int $origin,array $x=[])use($s,$key){$v=movimentoComplementarInput($s,'ESTORNO',$key,$x,$origin);unset($v['quantidade']);return $v;};
+    $loss=$s->register(1,'PERDA',movimentoComplementarInput($s,'PERDA',$key),$key);
+    $before=$p->query('SELECT * FROM movimentacao WHERE id='.$loss)->fetch();$v=$reverse($loss);
+    $id=$s->register(1,'ESTORNO',$v,$key);$original=$p->query('SELECT * FROM movimentacao WHERE id='.$loss)->fetch();$inverse=$p->query('SELECT * FROM movimentacao WHERE id='.$id)->fetch();
+    $expected=$before;$expected['situacao']='ESTORNADA';$check($original===$expected,'Só situação original muda');
+    $check((int)$inverse['eh_estorno']===1&&(int)$inverse['movimentacao_referencia_id']===$loss&&(int)$inverse['sinal']===1,'Inversa vinculada');
+    $check($s->form(1,'PERDA',1,null,$key)['state']['saldo']==='12.5000','Original e compensação somam uma vez');
+    $reject(static fn()=>$s->register(1,'ESTORNO',$v,$key),InvalidArgumentException::class,'Duplo estorno bloqueado');
+    $reject(static fn()=>$s->form(1,'ESTORNO',null,$id,$key),InvalidArgumentException::class,'Estorno de estorno bloqueado');
+    $reject(static fn()=>$s->register(1,'ESTORNO',$reverse(1,['justificativa'=>'']),$key),InvalidArgumentException::class,'Justificativa requerida');
+    $reject(static fn()=>$s->register(1,'ESTORNO',$reverse(1)+['quantidade'=>'1'],$key),InvalidArgumentException::class,'Não simula parcial');
+    $p->falharSql='INSERT INTO auditoria';$state=snapshotM2Parte2($p);
+    $reject(static fn()=>$s->register(1,'ESTORNO',$reverse(1),$key),PDOException::class,'Falha auditoria');$p->falharSql=null;$check(snapshotM2Parte2($p)===$state,'Rollback inclui situação e inversa');
+    $consumption=$s->register(1,'CONSUMO',movimentoComplementarInput($s,'CONSUMO',$key,['quantidade'=>'4']),$key);
+    $return=$s->register(1,'DEVOLUCAO',movimentoComplementarInput($s,'DEVOLUCAO',$key,['quantidade'=>'1'],$consumption),$key);
+    $reject(static fn()=>$s->form(1,'ESTORNO',null,$consumption,$key),InvalidArgumentException::class,'Dependência de devolução não é apagada');
+    $s->register(1,'ESTORNO',$reverse($return),$key);
+    $check($s->form(1,'DEVOLUCAO',null,$consumption,$key)['source']['remaining']==='4.0000','Estorno da devolução libera limite sem dupla contagem');
+    $s->register(1,'ESTORNO',$reverse($consumption),$key);
+    $check($s->form(1,'PERDA',1,null,$key)['state']['saldo']==='12.5000','Retorno e consumo compensados');
+    $loss2=$s->register(1,'PERDA',movimentoComplementarInput($s,'PERDA',$key,['quantidade'=>'1']),$key);
+    $reject(static fn()=>$s->register(1,'ESTORNO',$reverse(1),$key),InvalidArgumentException::class,'Inversa de entrada não pode negativar');
+    $p->exec('UPDATE insumo SET ativo=0 WHERE id=1');
+    $s->register(1,'ESTORNO',$reverse($loss2),$key);$check($p->query("SELECT situacao FROM movimentacao WHERE id=$loss2")->fetchColumn()==='ESTORNADA','Estorno permitido para insumo inativo RN006');
+    $reject(static fn()=>$s->form(2,'ESTORNO',null,1,$key),DomainException::class,'RBAC');
+    $adjustment=movimentoM2($p,6,'1.0000',1);
+    $reject(static fn()=>$s->form(1,'ESTORNO',null,$adjustment,$key),InvalidArgumentException::class,'AJUSTE exige nova solicitação');
+    $check((int)$p->query("SELECT COUNT(*) FROM auditoria WHERE acao='MOVIMENTACAO_ESTORNADA'")->fetchColumn()===4,'Originais com trilha auditável');
+});

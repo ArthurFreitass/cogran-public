@@ -1,0 +1,14 @@
+import { readFile } from 'node:fs/promises';
+import vm from 'node:vm';
+const source=(await readFile(new URL('../../public/assets/js/modules/cadastro-insumos.js',import.meta.url),'utf8')).replace('export function','function');
+let checks=0;const check=(ok,label)=>{if(!ok)throw Error(label);checks++;};
+const handlers={},buttons={},events={};let prevented=false,stopped=false,submitted=0;
+const dialog={open:false,showModal(){this.open=true;},close(){this.open=false;},querySelector:s=>({addEventListener:(_event,fn)=>{buttons[s]=fn;}})};
+const form={parentElement:{querySelector:()=>dialog},addEventListener:(e,fn)=>{handlers[e]=fn;},requestSubmit(){submitted++;handlers.submit({preventDefault(){prevented=true;},stopImmediatePropagation(){stopped=true;}});}};
+vm.runInNewContext(source+'\niniciarCadastroInsumos();',{document:{querySelectorAll:()=>[form]},addEventListener:(e,fn)=>{events[e]=fn;}});
+handlers.submit({preventDefault(){prevented=true;},stopImmediatePropagation(){stopped=true;}});
+check(dialog.open&&prevented&&stopped&&submitted===0,'Confirmação impede envio/loading antecipado');
+buttons['[data-m2-cancel]']();check(!dialog.open&&submitted===0,'Cancelar não envia');
+handlers.submit({preventDefault(){},stopImmediatePropagation(){}});prevented=false;buttons['[data-m2-accept]']();check(submitted===1&&!dialog.open&&!prevented,'Aceitar permite um envio');
+events.pageshow();handlers.submit({preventDefault(){prevented=true;},stopImmediatePropagation(){}});check(prevented&&dialog.open,'Retorno exige confirmação novamente');
+console.log(`M2 JavaScript: ${checks} verificações aprovadas.`);

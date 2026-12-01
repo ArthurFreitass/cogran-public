@@ -1,0 +1,13 @@
+<?php
+use Cogran\Services\RelatorioApresentacao;
+$e=[\Cogran\Core\View::class,'escape'];$r=$report;
+$filterNames=['data_inicio'=>'De','data_fim'=>'Até / referência','categoria_id'=>'Categoria ID','insumo_id'=>'Insumo ID','usuario_id'=>'Responsável ID','inventario_id'=>'Inventário ID','lote_producao_id'=>'Lote ID','fonte'=>'Fonte','detalhe'=>'Detalhamento','entidade'=>'Entidade','nivel'=>'Situação do estoque','situacao'=>'Situação','tipo'=>'Tipo','tipo_inventario'=>'Tipo de inventário','origem'=>'Origem','tolerancia'=>'Tolerância','tratamento'=>'Tratamento','ativo'=>'Ativo'];
+$filters=[];foreach($r['filters'] as $key=>$value)if($value!==null&&$value!==''&&isset($filterNames[$key]))$filters[]=$filterNames[$key].': '.RelatorioApresentacao::cell($key,$value);
+?>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title><?= $e($r['title']) ?> · COGRAN</title><link rel="stylesheet" href="<?= $e($basePath) ?>/assets/css/m8.css"><script type="module" src="<?= $e($basePath) ?>/assets/js/m8.js"></script></head><body class="m8-print-body">
+<div class="m8-print-toolbar"><p>Impressão da página <?= (int)$r['page'] ?> do relatório. Para PDF, escolha Salvar como PDF no navegador.</p><button type="button" data-m8-print>Imprimir / salvar PDF</button></div>
+<table class="m8-print-document"><thead><tr><th class="m8-print-heading"><img src="<?= $e($basePath) ?>/assets/img/project-mark.svg" alt="COGRAN"><h1><?= $e($r['title']) ?></h1><p>Relatórios operacionais e gerenciais · emissão <?= $e(RelatorioApresentacao::cell('data_utc',$r['emitted'])) ?>, Brasília</p><p><?= $e(implode(' · ',$filters)) ?></p><p>Página de resultados <?= (int)$r['page'] ?> / <?= (int)$r['pages'] ?> · <?= count($r['rows']) ?> registros exibidos de <?= (int)$r['total'] ?> filtrados</p></th></tr></thead><tbody>
+<?php if(!$r['rows']): ?><tr><td><p class="m8-print-empty">Nenhum registro neste recorte.</p></td></tr><?php endif; ?>
+<?php foreach($r['rows'] as $row): ?><tr><td><article class="m8-print-record"><h2>Registro <?= $e((string)$row['id']) ?><?= isset($row['codigo'])?' · '.$e($row['codigo']):'' ?></h2><dl><?php foreach($r['columns'] as $key=>$label): ?><div><dt><?= $e($label) ?></dt><dd><?= $e(RelatorioApresentacao::cell($key,$row[$key]??null,$row)) ?></dd></div><?php endforeach; ?></dl></article></td></tr><?php endforeach; ?>
+</tbody><tfoot><tr><td class="m8-print-footer">COGRAN · <?= $e($r['title']) ?> · emissão <?= $e(RelatorioApresentacao::cell('data_utc',$r['emitted'])) ?> · fonte: <?= $e($r['source']) ?></td></tr></tfoot></table>
+</body></html>

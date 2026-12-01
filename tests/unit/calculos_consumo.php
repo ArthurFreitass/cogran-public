@@ -1,0 +1,22 @@
+<?php
+declare(strict_types=1);
+require dirname(__DIR__,2).'/app/Core/Autoload.php';
+use Cogran\Services\{CalculadoraConsumo,DecimalConsumo,DadosConsumo};
+$checks=0;$check=static function(bool $v,string $m)use(&$checks):void{if(!$v)throw new RuntimeException($m);$checks++;};
+$reject=static function(callable $f)use($check):void{try{$f();}catch(InvalidArgumentException $e){$check(true,'recusado');return;}throw new RuntimeException('Valor inválido aceito');};
+$prod=['quantidade_aves'=>'10000','peso_total'=>'20000','peso_medio'=>'2.000','base_peso'=>'PROCESSADO'];$p=['modelo'=>'A','fator'=>'0.150000','base_quantidade_fixa'=>null,'faixas'=>[]];
+$check(CalculadoraConsumo::calculate($prod,$p,2)['resultado']==='1500.0000','RF034 exemplo ERS');
+$check(CalculadoraConsumo::calculate($prod,array_replace($p,['modelo'=>'B']),2)['resultado']==='3000.0000','Modelo B');
+$c=array_replace($p,['modelo'=>'C','faixas'=>[['peso_medio_min'=>'0','peso_medio_max'=>'2','fator'=>'0.1'],['peso_medio_min'=>'2','peso_medio_max'=>null,'fator'=>'0.2']]]);
+$check(CalculadoraConsumo::calculate($prod,$c,2)['resultado']==='2000.0000','Fronteira C inferior inclusiva/superior exclusiva');
+$check(CalculadoraConsumo::calculate($prod,array_replace($p,['modelo'=>'D','base_quantidade_fixa'=>'LOTE']),2)['resultado']==='0.1500','Modelo D por lote');
+$reject(fn()=>CalculadoraConsumo::calculate($prod,array_replace($p,['modelo'=>'D','base_quantidade_fixa'=>'DIA']),2));
+$reject(fn()=>CalculadoraConsumo::calculate(array_replace($prod,['base_peso'=>'VIVO']),array_replace($p,['modelo'=>'B']),2));
+$reject(fn()=>CalculadoraConsumo::calculate(array_replace($prod,['peso_total'=>null]),array_replace($p,['modelo'=>'B']),2));
+$check(DecimalConsumo::product('1','0.000001',4)==='0.0000','Fator seis casas sem truncamento de entrada');
+$check(DecimalConsumo::product('1','0.005000',2)==='0.01','Meio para cima');$check(DecimalConsumo::product('1','0.004999',2)==='0.00','Abaixo do meio');
+$check(DecimalConsumo::product('99999999999.9999','1',4)==='99999999999.9999','Limite DECIMAL');
+$check(DecimalConsumo::divide('120','1500',6)==='0.080000','Razão');$check(DecimalConsumo::divide('1','0')===null,'Divisão por zero');$check(DecimalConsumo::divide('-1','3',2)==='-0.33','Sinal');
+foreach(['-1','abc','NaN','1.0001','1e3',''] as $bad)$reject(fn()=>DadosConsumo::number($bad,3,5));
+$reject(fn()=>DadosConsumo::date('2026-02-30'));$reject(fn()=>CalculadoraConsumo::calculate($prod,array_replace($p,['fator'=>'999999999.999999']),4));
+echo "M5 cálculos decimais: $checks verificações aprovadas.\n";

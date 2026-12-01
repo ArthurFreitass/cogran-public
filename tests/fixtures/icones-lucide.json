@@ -1,0 +1,931 @@
+{
+    "lucide_version":  "0.468.0",
+    "lucide_commit":  "f12b0de177fbc2a6795e99be065887e72b237123",
+    "license_source_sha256":  "1e7290b35280a048667bbf0ebabac1c7fd52a75300e8b2946ac165715997f2bc",
+    "feather_license_sha256":  "308028e93fcf84972523cdf6e616f73168546b4953895f516d01287f16fe7bee",
+    "feather_license_ref":  "v4.29.2",
+    "original_provenance":  "Nenhuma origem individual comprovada; nenhuma geometria anterior foi relicenciada.",
+    "dynamic_use_sites":  [
+                              "app/Views/dashboard/index.php:8",
+                              "app/Views/dashboard/painel.php:14",
+                              "app/Views/layouts/menu.php:11",
+                              "app/Views/layouts/menu.php:16",
+                              "app/Views/movimentacoes/complementar.php:13",
+                              "app/Views/movimentacoes/complementar.php:87",
+                              "app/Views/movimentacoes/detalhe.php:6",
+                              "app/Views/movimentacoes/historico.php:58",
+                              "app/Views/relatorios/index.php:12"
+                          ],
+    "icons":  {
+                  "stock-search":  {
+                                       "lucide":  "package-search",
+                                       "source":  "https://raw.githubusercontent.com/lucide-icons/lucide/f12b0de177fbc2a6795e99be065887e72b237123/icons/package-search.svg",
+                                       "source_sha256":  "f8a53c96fbc409ecf781bc2bfda2653d88b687bdeb421c405e345e811ea98f4f",
+                                       "geometry_sha256":  "b36e83b3ad6faa082f2ea23e4af7af2162fc8f021ec24eb15b095bb385216210",
+                                       "elements":  {
+                                                        "path":  3,
+                                                        "polyline":  1,
+                                                        "line":  1,
+                                                        "circle":  1
+                                                    },
+                                       "original":  {
+                                                        "location":  "app/Core/View.php:44",
+                                                        "elements":  {
+                                                                         "path":  2,
+                                                                         "circle":  1
+                                                                     },
+                                                        "geometry_sha256":  "ce1210c18c507ee92c43f49786ff6b61ba8dffa493e87261a8f2cec887229ecc",
+                                                        "provenance":  "NAO COMPROVADA; SUBSTITUIDO"
+                                                    },
+                                       "uses":  [
+                                                    "app/Views/dashboard/filtros.php:7",
+                                                    "app/Views/layouts/menu.php:10 (lista dinâmica)",
+                                                    "app/Views/relatorios/index.php:26",
+                                                    "app/Views/relatorios/index.php:42"
+                                                ],
+                                       "location":  "app/Core/View.php:46",
+                                       "usage_status":  "CHAMADAS ESTATICAS OU LISTAS DINAMICAS IDENTIFICADAS"
+                                   },
+                  "stock-register":  {
+                                         "lucide":  "package-plus",
+                                         "source":  "https://raw.githubusercontent.com/lucide-icons/lucide/f12b0de177fbc2a6795e99be065887e72b237123/icons/package-plus.svg",
+                                         "source_sha256":  "f3b47df9df1e44252f143a7a733205dc5bae314bdbbd0cab72e209884a3c79e7",
+                                         "geometry_sha256":  "f5270eaf84f9e352872b8368dc49159a79920b80e8701adae40edef53a3d747f",
+                                         "elements":  {
+                                                          "path":  4,
+                                                          "polyline":  1,
+                                                          "line":  1
+                                                      },
+                                         "original":  {
+                                                          "location":  "app/Core/View.php:45",
+                                                          "elements":  {
+                                                                           "path":  2
+                                                                       },
+                                                          "geometry_sha256":  "4c797f29f5b559307a7608744303675eb96543d6be44b5f3ba8a0c6b050b3be1",
+                                                          "provenance":  "NAO COMPROVADA; SUBSTITUIDO"
+                                                      },
+                                         "uses":  [
+                                                      "app/Views/layouts/menu.php:10 (lista dinâmica)"
+                                                  ],
+                                         "location":  "app/Core/View.php:47",
+                                         "usage_status":  "CHAMADAS ESTATICAS OU LISTAS DINAMICAS IDENTIFICADAS"
+                                     },
+                  "tag":  {
+                              "lucide":  "tag",
+                              "source":  "https://raw.githubusercontent.com/lucide-icons/lucide/f12b0de177fbc2a6795e99be065887e72b237123/icons/tag.svg",
+                              "source_sha256":  "85e11c07b29f5b67410e0f14c84799d9406320cd4575b7c8322f31910e0582cc",
+                              "geometry_sha256":  "158bb76f2df58ef4f957b5380254602118b53f28a4fb7e2fa12b5fbd9bb27428",
+                              "elements":  {
+                                               "path":  1,
+                                               "circle":  1
+                                           },
+                              "original":  {
+                                               "location":  "app/Core/View.php:46",
+                                               "elements":  {
+                                                                "path":  1,
+                                                                "circle":  1
+                                                            },
+                                               "geometry_sha256":  "e7582e96c50c849a584e21526a90cd1a287e6fe4bebb9e8c4e9ed373378b3ac2",
+                                               "provenance":  "NAO COMPROVADA; SUBSTITUIDO"
+                                           },
+                              "uses":  [
+                                           "app/Views/layouts/menu.php:10 (lista dinâmica)"
+                                       ],
+                              "location":  "app/Core/View.php:48",
+                              "usage_status":  "CHAMADAS ESTATICAS OU LISTAS DINAMICAS IDENTIFICADAS"
+                          },
+                  "ruler":  {
+                                "lucide":  "ruler",
+                                "source":  "https://raw.githubusercontent.com/lucide-icons/lucide/f12b0de177fbc2a6795e99be065887e72b237123/icons/ruler.svg",
+                                "source_sha256":  "af9710f70510217ef33773d502d0be2425c3a9cb1e3294ace27da9f0b4c8850b",
+                                "geometry_sha256":  "7fb50a2d4e50bd3f975cfa72e7fc35e6e7e726bbbb8e3ae15aa82cd1a5095756",
+                                "elements":  {
+                                                 "path":  5
+                                             },
+                                "original":  {
+                                                 "location":  "app/Core/View.php:47",
+                                                 "elements":  {
+                                                                  "path":  2
+                                                              },
+                                                 "geometry_sha256":  "798666a7d07f6b1209d0b961cce9d7789701665dec21d9d9dd54e8b7e2b03cec",
+                                                 "provenance":  "NAO COMPROVADA; SUBSTITUIDO"
+                                             },
+                                "uses":  [
+                                             "app/Views/layouts/menu.php:10 (lista dinâmica)"
+                                         ],
+                                "location":  "app/Core/View.php:49",
+                                "usage_status":  "CHAMADAS ESTATICAS OU LISTAS DINAMICAS IDENTIFICADAS"
+                            },
+                  "entry":  {
+                                "lucide":  "package-plus",
+                                "source":  "https://raw.githubusercontent.com/lucide-icons/lucide/f12b0de177fbc2a6795e99be065887e72b237123/icons/package-plus.svg",
+                                "source_sha256":  "f3b47df9df1e44252f143a7a733205dc5bae314bdbbd0cab72e209884a3c79e7",
+                                "geometry_sha256":  "f5270eaf84f9e352872b8368dc49159a79920b80e8701adae40edef53a3d747f",
+                                "elements":  {
+                                                 "path":  4,
+                                                 "polyline":  1,
+                                                 "line":  1
+                                             },
+                                "original":  {
+                                                 "location":  "app/Core/View.php:48",
+                                                 "elements":  {
+                                                                  "path":  2
+                                                              },
+                                                 "geometry_sha256":  "fed085e64e7fb215a29e8a0ac73f194078b5b48d66b64c5e1d68b2773d20a61a",
+                                                 "provenance":  "NAO COMPROVADA; SUBSTITUIDO"
+                                             },
+                                "uses":  [
+                                             "app/Views/layouts/menu.php:13",
+                                             "app/Views/movimentacoes/entrada.php:2",
+                                             "app/Views/movimentacoes/entrada.php:24"
+                                         ],
+                                "location":  "app/Core/View.php:50",
+                                "usage_status":  "CHAMADAS ESTATICAS OU LISTAS DINAMICAS IDENTIFICADAS"
+                            },
+                  "outbound":  {
+                                   "lucide":  "package-minus",
+                                   "source":  "https://raw.githubusercontent.com/lucide-icons/lucide/f12b0de177fbc2a6795e99be065887e72b237123/icons/package-minus.svg",
+                                   "source_sha256":  "6cf93eaffd5f5bc6b786009d1cc643647031c1640456b18c8fb9b6b1c9ba365c",
+                                   "geometry_sha256":  "894250a56ca344a08a38fee792e4329341520957b4e5005020cafd2c05a2d7a1",
+                                   "elements":  {
+                                                    "path":  3,
+                                                    "polyline":  1,
+                                                    "line":  1
+                                                },
+                                   "original":  {
+                                                    "location":  "app/Core/View.php:49",
+                                                    "elements":  {
+                                                                     "path":  2
+                                                                 },
+                                                    "geometry_sha256":  "e7b8b41833a6c0c5d257679d14634395eb69607fdfe9c65105cfbdadb6029338",
+                                                    "provenance":  "NAO COMPROVADA; SUBSTITUIDO"
+                                                },
+                                   "uses":  [
+                                                "app/Views/layouts/menu.php:14",
+                                                "app/Views/movimentacoes/saida.php:2",
+                                                "app/Views/movimentacoes/saida.php:25"
+                                            ],
+                                   "location":  "app/Core/View.php:51",
+                                   "usage_status":  "CHAMADAS ESTATICAS OU LISTAS DINAMICAS IDENTIFICADAS"
+                               },
+                  "loss":  {
+                               "lucide":  "triangle-alert",
+                               "source":  "https://raw.githubusercontent.com/lucide-icons/lucide/f12b0de177fbc2a6795e99be065887e72b237123/icons/triangle-alert.svg",
+                               "source_sha256":  "4866f38b8560d410f21e3226413e0b77997b6dfbb6931fadfe0a0d5aef9ffeb4",
+                               "geometry_sha256":  "48066791319c471076fc9a9ee3298367e159c00e947cbbc6f60498240d242437",
+                               "elements":  {
+                                                "path":  3
+                                            },
+                               "original":  {
+                                                "location":  "app/Core/View.php:50",
+                                                "elements":  {
+                                                                 "path":  2
+                                                             },
+                                                "geometry_sha256":  "9e95918988f9f20448f8a9bb356eb41363e7540bc23d683ae670f56f2cd26c18",
+                                                "provenance":  "NAO COMPROVADA; SUBSTITUIDO"
+                                            },
+                               "uses":  [
+                                            "app/Views/layouts/menu.php:9",
+                                            "app/Views/layouts/menu.php:15 (lista dinâmica)",
+                                            "app/Views/movimentacoes/complementar.php:21",
+                                            "app/Views/movimentacoes/complementar.php:79"
+                                        ],
+                               "location":  "app/Core/View.php:52",
+                               "usage_status":  "CHAMADAS ESTATICAS OU LISTAS DINAMICAS IDENTIFICADAS"
+                           },
+                  "return":  {
+                                 "lucide":  "undo-2",
+                                 "source":  "https://raw.githubusercontent.com/lucide-icons/lucide/f12b0de177fbc2a6795e99be065887e72b237123/icons/undo-2.svg",
+                                 "source_sha256":  "efad2edbbd2be6038cc23fd64df2d012fad5cc6460dfbf227cfa3d990e9e897f",
+                                 "geometry_sha256":  "8fe80e24007f6dc853940ffdadf6d43698dc8325a47665729541d086eaf4be62",
+                                 "elements":  {
+                                                  "path":  2
+                                              },
+                                 "original":  {
+                                                  "location":  "app/Core/View.php:51",
+                                                  "elements":  {
+                                                                   "path":  2
+                                                               },
+                                                  "geometry_sha256":  "e75b8c54ef104708bfa2d3cf530985bc06320f3ed4320a8f09913b7ccc61c732",
+                                                  "provenance":  "NAO COMPROVADA; SUBSTITUIDO"
+                                              },
+                                 "uses":  [
+                                              "app/Views/layouts/menu.php:15 (lista dinâmica)"
+                                          ],
+                                 "location":  "app/Core/View.php:53",
+                                 "usage_status":  "CHAMADAS ESTATICAS OU LISTAS DINAMICAS IDENTIFICADAS"
+                             },
+                  "consume":  {
+                                  "lucide":  "zap",
+                                  "source":  "https://raw.githubusercontent.com/lucide-icons/lucide/f12b0de177fbc2a6795e99be065887e72b237123/icons/zap.svg",
+                                  "source_sha256":  "6dd11565c1b7dfd277840499505ec96c2cc9201aa2a003beacb25225602b6831",
+                                  "geometry_sha256":  "d6d5b74da95d0a890726c7183aaf34ae4c63e0d5b96ee57082c28f2aa7d59f9a",
+                                  "elements":  {
+                                                   "path":  1
+                                               },
+                                  "original":  {
+                                                   "location":  "app/Core/View.php:52",
+                                                   "elements":  {
+                                                                    "path":  2
+                                                                },
+                                                   "geometry_sha256":  "604451795285bbf7475ae105842a9d6d7cd8bbaa78110f2058fd0a5a872c0806",
+                                                   "provenance":  "NAO COMPROVADA; SUBSTITUIDO"
+                                               },
+                                  "uses":  [
+                                               "app/Views/layouts/menu.php:17"
+                                           ],
+                                  "location":  "app/Core/View.php:54",
+                                  "usage_status":  "CHAMADAS ESTATICAS OU LISTAS DINAMICAS IDENTIFICADAS"
+                              },
+                  "undo":  {
+                               "lucide":  "rotate-ccw",
+                               "source":  "https://raw.githubusercontent.com/lucide-icons/lucide/f12b0de177fbc2a6795e99be065887e72b237123/icons/rotate-ccw.svg",
+                               "source_sha256":  "622685386ab4017eabfde01cd74550a20b1924df233b353f73b6b155371f2afd",
+                               "geometry_sha256":  "340931897be57b9745c648d9d82c6a979e2783f2760a7c3e41f3d3b8dfccb93f",
+                               "elements":  {
+                                                "path":  2
+                                            },
+                               "original":  {
+                                                "location":  "app/Core/View.php:53",
+                                                "elements":  {
+                                                                 "path":  1
+                                                             },
+                                                "geometry_sha256":  "df2a4489d84b7c12a5386951eaf72dd1e8c87e24e02d6a3d3139275af4301917",
+                                                "provenance":  "NAO COMPROVADA; SUBSTITUIDO"
+                                            },
+                               "uses":  [
+                                            "app/Views/layouts/menu.php:15 (lista dinâmica)",
+                                            "app/Views/movimentacoes/complementar.php:64"
+                                        ],
+                               "location":  "app/Core/View.php:55",
+                               "usage_status":  "CHAMADAS ESTATICAS OU LISTAS DINAMICAS IDENTIFICADAS"
+                           },
+                  "history":  {
+                                  "lucide":  "history",
+                                  "source":  "https://raw.githubusercontent.com/lucide-icons/lucide/f12b0de177fbc2a6795e99be065887e72b237123/icons/history.svg",
+                                  "source_sha256":  "a98ff758157910b9fc9d42d5d5dc80c2f4e037afa5f8ea4dee5f5649f03d438d",
+                                  "geometry_sha256":  "fee4b604dd82ba90a9c2025cd292a30f03fcdf9ab831c82a5aa3939ec1bc3ad4",
+                                  "elements":  {
+                                                   "path":  3
+                                               },
+                                  "original":  {
+                                                   "location":  "app/Core/View.php:54",
+                                                   "elements":  {
+                                                                    "path":  2,
+                                                                    "circle":  1
+                                                                },
+                                                   "geometry_sha256":  "bb57a5ae0e1b20ee8f8992d3f4b6343de8e656af86c5aa88028193db9831f197",
+                                                   "provenance":  "NAO COMPROVADA; SUBSTITUIDO"
+                                               },
+                                  "uses":  [
+                                               "app/Views/dashboard/cronograma.php:7",
+                                               "app/Views/inventarios/comum.php:13",
+                                               "app/Views/layouts/menu.php:9",
+                                               "app/Views/layouts/menu.php:18",
+                                               "app/Views/layouts/menu.php:29",
+                                               "app/Views/movimentacoes/historico.php:7",
+                                               "app/Views/movimentacoes/historico.php:31"
+                                           ],
+                                  "location":  "app/Core/View.php:56",
+                                  "usage_status":  "CHAMADAS ESTATICAS OU LISTAS DINAMICAS IDENTIFICADAS"
+                              },
+                  "inventory":  {
+                                    "lucide":  "clipboard-check",
+                                    "source":  "https://raw.githubusercontent.com/lucide-icons/lucide/f12b0de177fbc2a6795e99be065887e72b237123/icons/clipboard-check.svg",
+                                    "source_sha256":  "e2bac86a6b24caa0d7d0dcc2719ec6b7870ec5eef2d21afae498d8cb5eefda96",
+                                    "geometry_sha256":  "0bdb6480c283f54613da02ba8e5881b3b79cd07dce0373ed9bd72585e3aceff1",
+                                    "elements":  {
+                                                     "rect":  1,
+                                                     "path":  2
+                                                 },
+                                    "original":  {
+                                                     "location":  "app/Core/View.php:55",
+                                                     "elements":  {
+                                                                      "path":  2,
+                                                                      "rect":  1
+                                                                  },
+                                                     "geometry_sha256":  "33b348030f0df94faa41c3607cc6fca39a95198350def6a6e98725999ffbeb8b",
+                                                     "provenance":  "NAO COMPROVADA; SUBSTITUIDO"
+                                                 },
+                                    "uses":  [
+                                                 "app/Views/inventarios/comum.php:12",
+                                                 "app/Views/layouts/menu.php:19"
+                                             ],
+                                    "location":  "app/Core/View.php:57",
+                                    "usage_status":  "CHAMADAS ESTATICAS OU LISTAS DINAMICAS IDENTIFICADAS"
+                                },
+                  "production":  {
+                                     "lucide":  "factory",
+                                     "source":  "https://raw.githubusercontent.com/lucide-icons/lucide/f12b0de177fbc2a6795e99be065887e72b237123/icons/factory.svg",
+                                     "source_sha256":  "0bb9a67cf2dcb327de4e5e6ea7462c79164040d8458b04fa0f87467525b3789e",
+                                     "geometry_sha256":  "0df06d2355b7cd84b1c70ca0e6bac18c66164d074a58acfabf5918d13ad9f6ec",
+                                     "elements":  {
+                                                      "path":  4
+                                                  },
+                                     "original":  {
+                                                      "location":  "app/Core/View.php:56",
+                                                      "elements":  {
+                                                                       "path":  2
+                                                                   },
+                                                      "geometry_sha256":  "08c36363b1bbb1b4bd26efdfcc1cd9a93d94184fe0acaeb6da7f4b0210455e30",
+                                                      "provenance":  "NAO COMPROVADA; SUBSTITUIDO"
+                                                  },
+                                     "uses":  [
+                                                  "app/Views/layouts/menu.php:21"
+                                              ],
+                                     "location":  "app/Core/View.php:58",
+                                     "usage_status":  "CHAMADAS ESTATICAS OU LISTAS DINAMICAS IDENTIFICADAS"
+                                 },
+                  "import":  {
+                                 "lucide":  "file-input",
+                                 "source":  "https://raw.githubusercontent.com/lucide-icons/lucide/f12b0de177fbc2a6795e99be065887e72b237123/icons/file-input.svg",
+                                 "source_sha256":  "5e5d04d39164d376646e702a4d4b53fa8b003aed8f6952d30f3f21f0690fc903",
+                                 "geometry_sha256":  "c09df5bcba1580237cf7b20c94e87ecb714ba09328ae5486c5ece1afa27ab196",
+                                 "elements":  {
+                                                  "path":  4
+                                              },
+                                 "original":  {
+                                                  "location":  "app/Core/View.php:57",
+                                                  "elements":  {
+                                                                   "path":  2
+                                                               },
+                                                  "geometry_sha256":  "36846c687f5e7a647f35aebe63c2717691e376100ba8de2c90960e3338db5ab9",
+                                                  "provenance":  "NAO COMPROVADA; SUBSTITUIDO"
+                                              },
+                                 "uses":  [
+
+                                          ],
+                                 "location":  "app/Core/View.php:59",
+                                 "usage_status":  "ALIAS DE COMPATIBILIDADE SEM USO ATUAL ENCONTRADO"
+                             },
+                  "export":  {
+                                 "lucide":  "file-output",
+                                 "source":  "https://raw.githubusercontent.com/lucide-icons/lucide/f12b0de177fbc2a6795e99be065887e72b237123/icons/file-output.svg",
+                                 "source_sha256":  "0736e4fc150c6d6e79d096e9efd6c4e9a81761bb6c20cdef8237be4af9fb8b4c",
+                                 "geometry_sha256":  "a916d6f41fa1d8b2df82727ae62986df0e46f55015315a56424a6ed812eab8f6",
+                                 "elements":  {
+                                                  "path":  5
+                                              },
+                                 "original":  {
+                                                  "location":  "app/Core/View.php:58",
+                                                  "elements":  {
+                                                                   "path":  2
+                                                               },
+                                                  "geometry_sha256":  "a9f71e6d2e2d8928e0fbe8277b79facade95d43a18f82ae73fbee726108799e6",
+                                                  "provenance":  "NAO COMPROVADA; SUBSTITUIDO"
+                                              },
+                                 "uses":  [
+
+                                          ],
+                                 "location":  "app/Core/View.php:60",
+                                 "usage_status":  "ALIAS DE COMPATIBILIDADE SEM USO ATUAL ENCONTRADO"
+                             },
+                  "report":  {
+                                 "lucide":  "chart-column-increasing",
+                                 "source":  "https://raw.githubusercontent.com/lucide-icons/lucide/f12b0de177fbc2a6795e99be065887e72b237123/icons/chart-column-increasing.svg",
+                                 "source_sha256":  "3c20178ab3fd13fa06176f1e391b50d68bdca07f8116913eb7918fb8d028d524",
+                                 "geometry_sha256":  "2fdf4439892f0abf3ecb6692110a92ed11b0455f2262882eff13e981b24d7f19",
+                                 "elements":  {
+                                                  "path":  4
+                                              },
+                                 "original":  {
+                                                  "location":  "app/Core/View.php:59",
+                                                  "elements":  {
+                                                                   "path":  2
+                                                               },
+                                                  "geometry_sha256":  "933c85a41747e671482b6dfbb6c6cef6e8919d6f841e676d282e7fc7968038ec",
+                                                  "provenance":  "NAO COMPROVADA; SUBSTITUIDO"
+                                              },
+                                 "uses":  [
+                                              "app/Views/auditoria/index.php:12",
+                                              "app/Views/layouts/menu.php:22",
+                                              "app/Views/relatorios/index.php:15",
+                                              "app/Views/relatorios/index.php:34",
+                                              "app/Views/relatorios/index.php:35"
+                                          ],
+                                 "location":  "app/Core/View.php:61",
+                                 "usage_status":  "CHAMADAS ESTATICAS OU LISTAS DINAMICAS IDENTIFICADAS"
+                             },
+                  "audit":  {
+                                "lucide":  "shield-check",
+                                "source":  "https://raw.githubusercontent.com/lucide-icons/lucide/f12b0de177fbc2a6795e99be065887e72b237123/icons/shield-check.svg",
+                                "source_sha256":  "8d4fcdbde5bba4abb1a2f6fe53e37ceb6343a1d5449a9d88f6f97c1971d26c4e",
+                                "geometry_sha256":  "5a7ac4b23e46ef16f76131d9df0b59026a2a5524a808ffc233293477d9028483",
+                                "elements":  {
+                                                 "path":  2
+                                             },
+                                "original":  {
+                                                 "location":  "app/Core/View.php:60",
+                                                 "elements":  {
+                                                                  "path":  2
+                                                              },
+                                                 "geometry_sha256":  "3e6fc5965fb83f950217f20f4140175419ea32fc38f783e140c6c66f6831e549",
+                                                 "provenance":  "NAO COMPROVADA; SUBSTITUIDO"
+                                             },
+                                "uses":  [
+
+                                         ],
+                                "location":  "app/Core/View.php:62",
+                                "usage_status":  "ALIAS DE COMPATIBILIDADE SEM USO ATUAL ENCONTRADO"
+                            },
+                  "settings":  {
+                                   "lucide":  "settings",
+                                   "source":  "https://raw.githubusercontent.com/lucide-icons/lucide/f12b0de177fbc2a6795e99be065887e72b237123/icons/settings.svg",
+                                   "source_sha256":  "3c7bee2696ce0c2d48d34e813f4fcda31f0ad21ab9309aee3751cde4280ad737",
+                                   "geometry_sha256":  "36a487143ff6f27eb686f91344754d2d86434e3fb168a8d283f876b426fdfa75",
+                                   "elements":  {
+                                                    "path":  1,
+                                                    "circle":  1
+                                                },
+                                   "original":  {
+                                                    "location":  "app/Core/View.php:61",
+                                                    "elements":  {
+                                                                     "path":  1,
+                                                                     "circle":  1
+                                                                 },
+                                                    "geometry_sha256":  "c755615544a0cbb33163fd0f229c7004a4d3083de0c68a91a1e2ae79cd661d35",
+                                                    "provenance":  "NAO COMPROVADA; SUBSTITUIDO"
+                                                },
+                                   "uses":  [
+                                                "app/Views/administracao/index.php:4",
+                                                "app/Views/inventarios/comum.php:15",
+                                                "app/Views/layouts/menu.php:20",
+                                                "app/Views/layouts/menu.php:27",
+                                                "app/Views/layouts/menu.php:30"
+                                            ],
+                                   "location":  "app/Core/View.php:63",
+                                   "usage_status":  "CHAMADAS ESTATICAS OU LISTAS DINAMICAS IDENTIFICADAS"
+                               },
+                  "filter":  {
+                                 "lucide":  "filter",
+                                 "source":  "https://raw.githubusercontent.com/lucide-icons/lucide/f12b0de177fbc2a6795e99be065887e72b237123/icons/filter.svg",
+                                 "source_sha256":  "769ad333052a63cacbd71ba1332b986dcee546ea5a53018acb9b8408a4fbe0fd",
+                                 "geometry_sha256":  "58ab89fc52a45a722977b568e33f1567e161d5b817788b083b0f76031cf2873f",
+                                 "elements":  {
+                                                  "polygon":  1
+                                              },
+                                 "original":  {
+                                                  "location":  "app/Core/View.php:62",
+                                                  "elements":  {
+                                                                   "path":  1
+                                                               },
+                                                  "geometry_sha256":  "e1276f9c39f12f157f21e8ee8c0994ed2786f55b778d63df187dd14d141c1b23",
+                                                  "provenance":  "NAO COMPROVADA; SUBSTITUIDO"
+                                              },
+                                 "uses":  [
+
+                                          ],
+                                 "location":  "app/Core/View.php:64",
+                                 "usage_status":  "ALIAS DE COMPATIBILIDADE SEM USO ATUAL ENCONTRADO"
+                             },
+                  "search":  {
+                                 "lucide":  "search",
+                                 "source":  "https://raw.githubusercontent.com/lucide-icons/lucide/f12b0de177fbc2a6795e99be065887e72b237123/icons/search.svg",
+                                 "source_sha256":  "9322d964b61cf729b3a81210568d5a97eaf4a1f3239f25a056fda3013bf35611",
+                                 "geometry_sha256":  "e234ebbb63fe515ad48dfcde50a8ed726d606f98a0dc77c7ba63ce5e5019bd73",
+                                 "elements":  {
+                                                  "circle":  1,
+                                                  "path":  1
+                                              },
+                                 "original":  {
+                                                  "location":  "app/Core/View.php:63",
+                                                  "elements":  {
+                                                                   "circle":  1,
+                                                                   "path":  1
+                                                               },
+                                                  "geometry_sha256":  "1d16e65beeb3482f837c96721c12f65d794a27ee00447ca72b84895884041309",
+                                                  "provenance":  "NAO COMPROVADA; SUBSTITUIDO"
+                                              },
+                                 "uses":  [
+                                              "app/Views/inventarios/comum.php:14",
+                                              "app/Views/movimentacoes/complementar.php:37",
+                                              "app/Views/movimentacoes/historico.php:25",
+                                              "app/Views/movimentacoes/nao-encontrada.php:2"
+                                          ],
+                                 "location":  "app/Core/View.php:65",
+                                 "usage_status":  "CHAMADAS ESTATICAS OU LISTAS DINAMICAS IDENTIFICADAS"
+                             },
+                  "horizontal-scroll":  {
+                                            "lucide":  "move-horizontal",
+                                            "source":  "https://raw.githubusercontent.com/lucide-icons/lucide/f12b0de177fbc2a6795e99be065887e72b237123/icons/move-horizontal.svg",
+                                            "source_sha256":  "46f99abb37f82f822d0cb13eebc35e63ffc55a4c35bbd48a8538eb45763abcf9",
+                                            "geometry_sha256":  "9c607891a8c4b66907ab6ef943c2c26d15aa03ec934467bf4d9b0db22dfbe6ec",
+                                            "elements":  {
+                                                             "path":  3
+                                                         },
+                                            "original":  {
+                                                             "location":  "app/Core/View.php:64",
+                                                             "elements":  {
+                                                                              "path":  1
+                                                                          },
+                                                             "geometry_sha256":  "cb619f0b50bcfb79371e2dd6e7e3cd4133042f9d3271d34ba7e5ab5c90ca4798",
+                                                             "provenance":  "NAO COMPROVADA; SUBSTITUIDO"
+                                                         },
+                                            "uses":  [
+                                                         "app/Views/movimentacoes/historico.php:33"
+                                                     ],
+                                            "location":  "app/Core/View.php:66",
+                                            "usage_status":  "CHAMADAS ESTATICAS OU LISTAS DINAMICAS IDENTIFICADAS"
+                                        },
+                  "chevron-left":  {
+                                       "lucide":  "chevron-left",
+                                       "source":  "https://raw.githubusercontent.com/lucide-icons/lucide/f12b0de177fbc2a6795e99be065887e72b237123/icons/chevron-left.svg",
+                                       "source_sha256":  "83b0681aa38bf55e9d52a1e4b4cced624abe1fe7678ecafda133a574f1161d93",
+                                       "geometry_sha256":  "5d768070982a48d37f439591d533115b15f6a06fe585d541cf089f94911dde98",
+                                       "elements":  {
+                                                        "path":  1
+                                                    },
+                                       "original":  {
+                                                        "location":  "app/Core/View.php:65",
+                                                        "elements":  {
+                                                                         "path":  1
+                                                                     },
+                                                        "geometry_sha256":  "7b40a0e8c022b177d4a1c9513e354e3e1bfa6a144314f0e94f2bb8610f36c343",
+                                                        "provenance":  "NAO COMPROVADA; SUBSTITUIDO"
+                                                    },
+                                       "uses":  [
+                                                    "app/Views/movimentacoes/historico-detalhe.php:2"
+                                                ],
+                                       "location":  "app/Core/View.php:67",
+                                       "usage_status":  "CHAMADAS ESTATICAS OU LISTAS DINAMICAS IDENTIFICADAS"
+                                   },
+                  "chevron-right":  {
+                                        "lucide":  "chevron-right",
+                                        "source":  "https://raw.githubusercontent.com/lucide-icons/lucide/f12b0de177fbc2a6795e99be065887e72b237123/icons/chevron-right.svg",
+                                        "source_sha256":  "2758143d7b2434e4aa7307dfd34405c87909ff4052f21b5f3f40d45224b4f19b",
+                                        "geometry_sha256":  "611c1e6af61a2d30b3ade5200a69cff6633af60fa60eda925651f5ce293dbcc7",
+                                        "elements":  {
+                                                         "path":  1
+                                                     },
+                                        "original":  {
+                                                         "location":  "app/Core/View.php:66",
+                                                         "elements":  {
+                                                                          "path":  1
+                                                                      },
+                                                         "geometry_sha256":  "7e35baa4e01cfb5aa198d2cd6cace273f0d8a88a40e89c299229b313a8adffb0",
+                                                         "provenance":  "NAO COMPROVADA; SUBSTITUIDO"
+                                                     },
+                                        "uses":  [
+                                                     "app/Views/administracao/index.php:10",
+                                                     "app/Views/movimentacoes/historico.php:48"
+                                                 ],
+                                        "location":  "app/Core/View.php:68",
+                                        "usage_status":  "CHAMADAS ESTATICAS OU LISTAS DINAMICAS IDENTIFICADAS"
+                                    },
+                  "grid":  {
+                               "lucide":  "layout-grid",
+                               "source":  "https://raw.githubusercontent.com/lucide-icons/lucide/f12b0de177fbc2a6795e99be065887e72b237123/icons/layout-grid.svg",
+                               "source_sha256":  "b8903f61d09b1d75e55c71158277d26570962f69c2099446a251871e0a2d6678",
+                               "geometry_sha256":  "bcc9b5040aee902989a449677924222c2b857e20442e5070a9f1635c8b5b2640",
+                               "elements":  {
+                                                "rect":  4
+                                            },
+                               "original":  {
+                                                "location":  "app/Core/View.php:67",
+                                                "elements":  {
+                                                                 "rect":  4
+                                                             },
+                                                "geometry_sha256":  "f8c422014f436430e421a6f4352d7234eaf6905d2f50548dab3b209871b99c33",
+                                                "provenance":  "NAO COMPROVADA; SUBSTITUIDO"
+                                            },
+                               "uses":  [
+                                            "app/Views/layouts/menu.php:7"
+                                        ],
+                               "location":  "app/Core/View.php:69",
+                               "usage_status":  "CHAMADAS ESTATICAS OU LISTAS DINAMICAS IDENTIFICADAS"
+                           },
+                  "box":  {
+                              "lucide":  "package",
+                              "source":  "https://raw.githubusercontent.com/lucide-icons/lucide/f12b0de177fbc2a6795e99be065887e72b237123/icons/package.svg",
+                              "source_sha256":  "399c20ee3a2ef58300e30f4c930b8cfa52bbb8faf19053593b0ab027ffd45903",
+                              "geometry_sha256":  "fc7500d2dc099329c96579123df20c495db8183f93e83667d32439f8764242ed",
+                              "elements":  {
+                                               "path":  4
+                                           },
+                              "original":  {
+                                               "location":  "app/Core/View.php:68",
+                                               "elements":  {
+                                                                "path":  1
+                                                            },
+                                               "geometry_sha256":  "0b267ea132f24bcf603eb84ed053814a91d351b1366b8f0f923abacc7b919534",
+                                               "provenance":  "NAO COMPROVADA; SUBSTITUIDO"
+                                           },
+                              "uses":  [
+                                           "app/Views/auth/login.php:6",
+                                           "app/Views/dashboard/index.php:4",
+                                           "app/Views/dashboard/index.php:7 (lista dinâmica)"
+                                       ],
+                              "location":  "app/Core/View.php:70",
+                              "usage_status":  "CHAMADAS ESTATICAS OU LISTAS DINAMICAS IDENTIFICADAS"
+                          },
+                  "arrow":  {
+                                "lucide":  "arrow-left-right",
+                                "source":  "https://raw.githubusercontent.com/lucide-icons/lucide/f12b0de177fbc2a6795e99be065887e72b237123/icons/arrow-left-right.svg",
+                                "source_sha256":  "2d64da427cbb3f14e522658459903829575b09ec15162c1a69ea6ad341a4359a",
+                                "geometry_sha256":  "0899947cc6019a5c1811531da627699ccadaa908ac43e7b9f126b05b732c8f8c",
+                                "elements":  {
+                                                 "path":  4
+                                             },
+                                "original":  {
+                                                 "location":  "app/Core/View.php:69",
+                                                 "elements":  {
+                                                                  "path":  1
+                                                              },
+                                                 "geometry_sha256":  "2ac9929c3b081529cc4daa87ee1b3fc8eeb3074cefd6421545b579ff65bf6441",
+                                                 "provenance":  "NAO COMPROVADA; SUBSTITUIDO"
+                                             },
+                                "uses":  [
+                                             "app/Views/auth/login.php:6",
+                                             "app/Views/dashboard/index.php:7 (lista dinâmica)",
+                                             "app/Views/dashboard/index.php:12"
+                                         ],
+                                "location":  "app/Core/View.php:71",
+                                "usage_status":  "CHAMADAS ESTATICAS OU LISTAS DINAMICAS IDENTIFICADAS"
+                            },
+                  "check":  {
+                                "lucide":  "clipboard-check",
+                                "source":  "https://raw.githubusercontent.com/lucide-icons/lucide/f12b0de177fbc2a6795e99be065887e72b237123/icons/clipboard-check.svg",
+                                "source_sha256":  "e2bac86a6b24caa0d7d0dcc2719ec6b7870ec5eef2d21afae498d8cb5eefda96",
+                                "geometry_sha256":  "0bdb6480c283f54613da02ba8e5881b3b79cd07dce0373ed9bd72585e3aceff1",
+                                "elements":  {
+                                                 "rect":  1,
+                                                 "path":  2
+                                             },
+                                "original":  {
+                                                 "location":  "app/Core/View.php:70",
+                                                 "elements":  {
+                                                                  "path":  1,
+                                                                  "rect":  1
+                                                              },
+                                                 "geometry_sha256":  "60a369f5763d1837756e4262fedbc58c461f3227bb45bdc3430f1e8f76d9cf11",
+                                                 "provenance":  "NAO COMPROVADA; SUBSTITUIDO"
+                                             },
+                                "uses":  [
+                                             "app/Views/dashboard/alertas.php:5",
+                                             "app/Views/dashboard/index.php:7 (lista dinâmica)"
+                                         ],
+                                "location":  "app/Core/View.php:72",
+                                "usage_status":  "CHAMADAS ESTATICAS OU LISTAS DINAMICAS IDENTIFICADAS"
+                            },
+                  "chart":  {
+                                "lucide":  "chart-no-axes-combined",
+                                "source":  "https://raw.githubusercontent.com/lucide-icons/lucide/f12b0de177fbc2a6795e99be065887e72b237123/icons/chart-no-axes-combined.svg",
+                                "source_sha256":  "c78cd9f846108d5edbaf3a16d9df1763a8dde97bd1d4b55f359b78daa01f3c4b",
+                                "geometry_sha256":  "f994fe625c89314a3e30884a33eef237fd664664d3826341b2e2a3387cc1cd36",
+                                "elements":  {
+                                                 "path":  6
+                                             },
+                                "original":  {
+                                                 "location":  "app/Core/View.php:71",
+                                                 "elements":  {
+                                                                  "path":  1
+                                                              },
+                                                 "geometry_sha256":  "3e60542f457986828a6832ff255cc237226943d27cd7badbbf07f273d9b6b948",
+                                                 "provenance":  "NAO COMPROVADA; SUBSTITUIDO"
+                                             },
+                                "uses":  [
+                                             "app/Views/auth/login.php:6",
+                                             "app/Views/dashboard/index.php:7 (lista dinâmica)",
+                                             "app/Views/dashboard/painel.php:19"
+                                         ],
+                                "location":  "app/Core/View.php:73",
+                                "usage_status":  "CHAMADAS ESTATICAS OU LISTAS DINAMICAS IDENTIFICADAS"
+                            },
+                  "users":  {
+                                "lucide":  "users",
+                                "source":  "https://raw.githubusercontent.com/lucide-icons/lucide/f12b0de177fbc2a6795e99be065887e72b237123/icons/users.svg",
+                                "source_sha256":  "c94a3781b154ab2716e1696c25c50d37b4b5634f26cb80ae1cdea20cfafc49c1",
+                                "geometry_sha256":  "1bda18d47fb8fa44cd53d93049a92c957849a4e21d0a36fb5c5e718c3a1c0a4b",
+                                "elements":  {
+                                                 "path":  3,
+                                                 "circle":  1
+                                             },
+                                "original":  {
+                                                 "location":  "app/Core/View.php:72",
+                                                 "elements":  {
+                                                                  "circle":  1,
+                                                                  "path":  1
+                                                              },
+                                                 "geometry_sha256":  "85585d54c6a29328808cd0c269f925dfcee85cb2d0e561a9786d376203bf0664",
+                                                 "provenance":  "NAO COMPROVADA; SUBSTITUIDO"
+                                             },
+                                "uses":  [
+                                             "app/Views/administracao/index.php:4",
+                                             "app/Views/layouts/menu.php:24",
+                                             "app/Views/usuarios/index.php:3"
+                                         ],
+                                "location":  "app/Core/View.php:74",
+                                "usage_status":  "CHAMADAS ESTATICAS OU LISTAS DINAMICAS IDENTIFICADAS"
+                            },
+                  "shield":  {
+                                 "lucide":  "shield-check",
+                                 "source":  "https://raw.githubusercontent.com/lucide-icons/lucide/f12b0de177fbc2a6795e99be065887e72b237123/icons/shield-check.svg",
+                                 "source_sha256":  "8d4fcdbde5bba4abb1a2f6fe53e37ceb6343a1d5449a9d88f6f97c1971d26c4e",
+                                 "geometry_sha256":  "5a7ac4b23e46ef16f76131d9df0b59026a2a5524a808ffc233293477d9028483",
+                                 "elements":  {
+                                                  "path":  2
+                                              },
+                                 "original":  {
+                                                  "location":  "app/Core/View.php:73",
+                                                  "elements":  {
+                                                                   "path":  1
+                                                               },
+                                                  "geometry_sha256":  "0fe39f4d257aaee93cb337b21c7822c1b6acf49417bd002c312ed340508611ec",
+                                                  "provenance":  "NAO COMPROVADA; SUBSTITUIDO"
+                                              },
+                                 "uses":  [
+                                              "app/Views/administracao/erro.php:2",
+                                              "app/Views/administracao/index.php:3",
+                                              "app/Views/auditoria/index.php:2",
+                                              "app/Views/auth/alterar-senha.php:3",
+                                              "app/Views/auth/login.php:12",
+                                              "app/Views/auth/login.php:25",
+                                              "app/Views/layouts/menu.php:31",
+                                              "app/Views/layouts/menu.php:34",
+                                              "app/Views/relatorios/index.php:10"
+                                          ],
+                                 "location":  "app/Core/View.php:75",
+                                 "usage_status":  "CHAMADAS ESTATICAS OU LISTAS DINAMICAS IDENTIFICADAS"
+                             },
+                  "lock":  {
+                               "lucide":  "lock-keyhole",
+                               "source":  "https://raw.githubusercontent.com/lucide-icons/lucide/f12b0de177fbc2a6795e99be065887e72b237123/icons/lock-keyhole.svg",
+                               "source_sha256":  "fc0b8b7590d1d9e9bb0112c5c2e15a78ade0bfeca6d6f8c79fbbe149236d74be",
+                               "geometry_sha256":  "42b8134847e1445dc7162f504fa1f571129d8d200846521507fbfbca59d291ca",
+                               "elements":  {
+                                                "circle":  1,
+                                                "rect":  1,
+                                                "path":  1
+                                            },
+                               "original":  {
+                                                "location":  "app/Core/View.php:74",
+                                                "elements":  {
+                                                                 "rect":  1,
+                                                                 "path":  1
+                                                             },
+                                                "geometry_sha256":  "34c8c9cbbe271eb66354b377b3d954399be5e77ef7eb04620548d16b281d9b3e",
+                                                "provenance":  "NAO COMPROVADA; SUBSTITUIDO"
+                                            },
+                               "uses":  [
+                                            "app/Views/administracao/index.php:4",
+                                            "app/Views/auth/alterar-senha.php:10",
+                                            "app/Views/auth/login.php:21",
+                                            "app/Views/dashboard/index.php:13",
+                                            "app/Views/layouts/cabecalho.php:38",
+                                            "app/Views/layouts/menu.php:32"
+                                        ],
+                               "location":  "app/Core/View.php:76",
+                               "usage_status":  "CHAMADAS ESTATICAS OU LISTAS DINAMICAS IDENTIFICADAS"
+                           },
+                  "exit":  {
+                               "lucide":  "log-out",
+                               "source":  "https://raw.githubusercontent.com/lucide-icons/lucide/f12b0de177fbc2a6795e99be065887e72b237123/icons/log-out.svg",
+                               "source_sha256":  "ef5acaea068568b087096ca3da84f41982e7518860de199305dc28f0928ff75a",
+                               "geometry_sha256":  "f3842d01c57859f21c1958101a77802a45f6817f862de8f545ea41784ba199ae",
+                               "elements":  {
+                                                "path":  1,
+                                                "polyline":  1,
+                                                "line":  1
+                                            },
+                               "original":  {
+                                                "location":  "app/Core/View.php:75",
+                                                "elements":  {
+                                                                 "path":  1
+                                                             },
+                                                "geometry_sha256":  "900292c020015fa83aaf1860a92166fcca2044e41d37cf55a55765f9dd7d60b7",
+                                                "provenance":  "NAO COMPROVADA; SUBSTITUIDO"
+                                            },
+                               "uses":  [
+                                            "app/Views/layouts/cabecalho.php:38"
+                                        ],
+                               "location":  "app/Core/View.php:77",
+                               "usage_status":  "CHAMADAS ESTATICAS OU LISTAS DINAMICAS IDENTIFICADAS"
+                           },
+                  "menu":  {
+                               "lucide":  "menu",
+                               "source":  "https://raw.githubusercontent.com/lucide-icons/lucide/f12b0de177fbc2a6795e99be065887e72b237123/icons/menu.svg",
+                               "source_sha256":  "90a31b3ab1cf6c796b6024560324daf425233ae3c11f30818b182ce557bafa99",
+                               "geometry_sha256":  "8a9e303252e78fd54fdbeac57dbfa0a3d3ad0f26d2a4230357c1b87b465956fc",
+                               "elements":  {
+                                                "line":  3
+                                            },
+                               "original":  {
+                                                "location":  "app/Core/View.php:76",
+                                                "elements":  {
+                                                                 "path":  1
+                                                             },
+                                                "geometry_sha256":  "7e0b968bc1cb44a371fd187a06fa8eb9b0fcdac1ab6656d4f7a284ec8bf9b6b8",
+                                                "provenance":  "NAO COMPROVADA; SUBSTITUIDO"
+                                            },
+                               "uses":  [
+                                            "app/Views/layouts/cabecalho.php:35"
+                                        ],
+                               "location":  "app/Core/View.php:78",
+                               "usage_status":  "CHAMADAS ESTATICAS OU LISTAS DINAMICAS IDENTIFICADAS"
+                           },
+                  "chevron":  {
+                                  "lucide":  "chevron-right",
+                                  "source":  "https://raw.githubusercontent.com/lucide-icons/lucide/f12b0de177fbc2a6795e99be065887e72b237123/icons/chevron-right.svg",
+                                  "source_sha256":  "2758143d7b2434e4aa7307dfd34405c87909ff4052f21b5f3f40d45224b4f19b",
+                                  "geometry_sha256":  "611c1e6af61a2d30b3ade5200a69cff6633af60fa60eda925651f5ce293dbcc7",
+                                  "elements":  {
+                                                   "path":  1
+                                               },
+                                  "original":  {
+                                                   "location":  "app/Core/View.php:77",
+                                                   "elements":  {
+                                                                    "path":  1
+                                                                },
+                                                   "geometry_sha256":  "7e35baa4e01cfb5aa198d2cd6cace273f0d8a88a40e89c299229b313a8adffb0",
+                                                   "provenance":  "NAO COMPROVADA; SUBSTITUIDO"
+                                               },
+                                  "uses":  [
+                                               "app/Views/relatorios/index.php:12"
+                                           ],
+                                  "location":  "app/Core/View.php:79",
+                                  "usage_status":  "CHAMADAS ESTATICAS OU LISTAS DINAMICAS IDENTIFICADAS"
+                              },
+                  "info":  {
+                               "lucide":  "info",
+                               "source":  "https://raw.githubusercontent.com/lucide-icons/lucide/f12b0de177fbc2a6795e99be065887e72b237123/icons/info.svg",
+                               "source_sha256":  "bc977a64eb96f3e9c1041ffd09a3fceb70e3e65c02b571f76064062ed31f3cb9",
+                               "geometry_sha256":  "7204dd724203cbe92d21271807110ffe445b4f1b12379eac5101000732474121",
+                               "elements":  {
+                                                "circle":  1,
+                                                "path":  2
+                                            },
+                               "original":  {
+                                                "location":  "app/Core/View.php:78",
+                                                "elements":  {
+                                                                 "circle":  1,
+                                                                 "path":  1
+                                                             },
+                                                "geometry_sha256":  "176e06dba2125bd6877ba6980731cfc81a8d319f7bca29d18bcde3b87d03a4df",
+                                                "provenance":  "NAO COMPROVADA; SUBSTITUIDO"
+                                            },
+                               "uses":  [
+                                            "app/Views/auth/login.php:22",
+                                            "app/Views/dashboard/erro.php:2",
+                                            "app/Views/dashboard/index.php:3",
+                                            "app/Views/dashboard/index.php:15",
+                                            "app/Views/movimentacoes/complementar.php:18",
+                                            "app/Views/movimentacoes/complementar.php:24",
+                                            "app/Views/movimentacoes/nao-encontrada.php:4"
+                                        ],
+                               "location":  "app/Core/View.php:80",
+                               "usage_status":  "CHAMADAS ESTATICAS OU LISTAS DINAMICAS IDENTIFICADAS"
+                           },
+                  "user":  {
+                               "lucide":  "user-round",
+                               "source":  "https://raw.githubusercontent.com/lucide-icons/lucide/f12b0de177fbc2a6795e99be065887e72b237123/icons/user-round.svg",
+                               "source_sha256":  "84870f26f3faf8da45da84174517519e81b9e8f00319c78954fcbb74f50038a1",
+                               "geometry_sha256":  "e13b59d6c9fc4ae5a0443aa83cad6f8d6346d06eb79e6d71b8ed60126e656de2",
+                               "elements":  {
+                                                "circle":  1,
+                                                "path":  1
+                                            },
+                               "original":  {
+                                                "location":  "app/Core/View.php:79",
+                                                "elements":  {
+                                                                 "circle":  1,
+                                                                 "path":  1
+                                                             },
+                                                "geometry_sha256":  "4c75b4209753ec926de7525a29a695540a2f24d38b64b964001faaea9de01646",
+                                                "provenance":  "NAO COMPROVADA; SUBSTITUIDO"
+                                            },
+                               "uses":  [
+                                            "app/Views/auth/login.php:20",
+                                            "app/Views/usuarios/index.php:8"
+                                        ],
+                               "location":  "app/Core/View.php:81",
+                               "usage_status":  "CHAMADAS ESTATICAS OU LISTAS DINAMICAS IDENTIFICADAS"
+                           },
+                  "eye":  {
+                              "lucide":  "eye",
+                              "source":  "https://raw.githubusercontent.com/lucide-icons/lucide/f12b0de177fbc2a6795e99be065887e72b237123/icons/eye.svg",
+                              "source_sha256":  "5bf90197dd7629cad64a2e48d1186a71559deb6121207d10e3dc5b19ebaffdcf",
+                              "geometry_sha256":  "9672c7967013628d4875fa529d8a2f0c73827fb760638bd2482e4d7da702bd15",
+                              "elements":  {
+                                               "path":  1,
+                                               "circle":  1
+                                           },
+                              "original":  {
+                                               "location":  "app/Core/View.php:80",
+                                               "elements":  {
+                                                                "path":  1,
+                                                                "circle":  1
+                                                            },
+                                               "geometry_sha256":  "7c0282a9169629cbc043c75ba6a6fa6491b43226747ec82f5c30dda5f712af02",
+                                               "provenance":  "NAO COMPROVADA; SUBSTITUIDO"
+                                           },
+                              "uses":  [
+                                           "app/Views/auth/alterar-senha.php:10",
+                                           "app/Views/auth/login.php:21",
+                                           "app/Views/usuarios/criado.php:7",
+                                           "app/Views/usuarios/senha-redefinida.php:7"
+                                       ],
+                              "location":  "app/Core/View.php:82",
+                              "usage_status":  "CHAMADAS ESTATICAS OU LISTAS DINAMICAS IDENTIFICADAS"
+                          }
+              }
+}

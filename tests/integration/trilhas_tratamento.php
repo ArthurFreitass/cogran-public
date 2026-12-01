@@ -1,0 +1,23 @@
+<?php
+declare(strict_types=1);
+require_once __DIR__.'/../support/memoria_m4.php';
+use Cogran\Services\{TrilhaTratamento,TrilhaTratamentoService};
+[$p,,$policy]=memoriaM4();$checks=0;
+$check=static function(bool $ok,string $why)use(&$checks):void{if(!$ok)throw new RuntimeException($why);$checks++;};
+$event=static fn($payload,string $action='INVENTARIO_ABERTO'):array=>['id'=>10,'usuario_id'=>1,'acao'=>$action,'data_hora_utc'=>'2026-11-20 19:46:12.000','valores_anteriores'=>null,'valores_posteriores'=>$payload];
+$meta=['tipo'=>'EXTRAORDINARIO','escopo_tipo'=>'LISTA','insumos'=>[2],'responsaveis'=>[1], 'data_hora_corte'=>'2026-11-20 19:46:12','politica'=>['versao'=>1,'contagem_cega'=>true,'tolerancia_modo'=>'NENHUMA','tolerancia_quantidade'=>null,'exigir_recontagem_fora'=>false]];
+$events=[$event(json_encode($meta))];$copy=$events;$out=TrilhaTratamento::present($events);$flat=implode('|',array_column($out[0]['groups'][0]['rows'],'value'));
+$check($out[0]['title']==='Inventário aberto','Nome da operação');$check($out[0]['date']==='20/11/2026 às 16:46:12','Conversão UTC uma vez');$check(strpos($flat,'20/11/2026 às 16:46:12')!==false,'Corte também em Brasília');
+foreach(['Extraordinário','Lista de insumos','Sim','Não','Nenhuma','Usuário #1','Insumo #2'] as $value)$check(strpos($flat,$value)!==false,'Valor '.$value);
+$check($events===$copy,'Eventos originais intactos');$check(TrilhaTratamento::present([])===[],'Vazio');
+foreach([null,'','{inválido','null','"texto"','[]'] as $raw)$check(count(TrilhaTratamento::present([$event($raw)]))===1,'Metadado opcional/inválido preserva evento');
+$unknown=TrilhaTratamento::present([$event(json_encode(['senha'=>'SEGREDO','novo_campo'=>['token'=>'SEGREDO']]),'DESCONHECIDO')]);$check($unknown[0]['title']==='Evento registrado'&&count($unknown[0]['warnings'])>0,'Fallback não inventa significado');$check(strpos(json_encode($unknown),'SEGREDO')===false,'Não expõe campos desconhecidos ou segredos');
+$check(TrilhaTratamento::number('-0.5000',2,'TST')==='-0,50 TST','Quantidade com sinal e unidade');$check(TrilhaTratamento::number('12.5000',null,'%')==='12,5 %','Percentual');$check(TrilhaTratamento::number('0.1234',2,'TST')==='0,1234 TST','Não trunca precisão histórica inesperada');
+$mixed=[$event(json_encode(['informacao'=>'<script>alert(1)</script>','origem'=>'RELATO_MANUAL','quantidade'=>'7','custo_unitario'=>'100','token'=>'SEGREDO']),'AJUSTE_COMPLEMENTO_PRODUCAO')];
+$limited=TrilhaTratamento::present($mixed,['limited'=>true]);$check(count($limited[0]['groups'][0]['rows'])===2,'Supervisor só informação e origem');
+$check(strpos(json_encode(TrilhaTratamento::present($mixed)),'100')===false,'Sem moeda para perfil não autorizado');
+$treatmentEvents=$limited;$e=[\Cogran\Core\View::class,'escape'];ob_start();require dirname(__DIR__,2).'/app/Views/components/trilha-tratamento.php';$html=ob_get_clean();
+$check(strpos($html,'&lt;script&gt;')!==false&&strpos($html,'<script>')===false,'XSS escapado');$check(strpos($html,'<pre>')===false&&strpos($html,'"informacao"')===false,'Sem JSON bruto');
+$before=$p->query('SELECT * FROM auditoria ORDER BY id')->fetchAll();$named=(new TrilhaTratamentoService($p))->present($events,['permissions'=>[]]);$check(strpos($named[0]['actor'],'nome atual')!==false,'Nome atual distinguido do registro histórico');$check($p->query('SELECT * FROM auditoria ORDER BY id')->fetchAll()===$before,'Apresentação não escreve');
+$order=TrilhaTratamento::present([$event(null),array_replace($event(null),['id'=>11])]);$check(array_column($order,'id')===[10,11],'Ordem recebida preservada');
+echo "Trilhas de tratamento: $checks verificações aprovadas, SQLite em memória.\n";

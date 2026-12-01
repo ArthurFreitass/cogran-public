@@ -1,0 +1,17 @@
+<?php
+require __DIR__.'/../layouts/cabecalho.php';
+$isExit=($movement['tipo']??'ENTRADA')==='SAIDA';
+$local=static function(string $date)use($movementPolicy):string{return (new \DateTimeImmutable($date,new \DateTimeZone('UTC')))->setTimezone(new \DateTimeZone($movementPolicy['timezone']))->format('d/m/Y H:i:s');};
+?>
+<div class="page-heading m3-heading"><div class="m3-heading-body"><span class="m3-heading-icon"><?= \Cogran\Core\View::icon($isExit?'outbound':'entry') ?></span><div><h1><?= $isExit?'Saída':'Entrada' ?> #<?= (int)$movement['id'] ?></h1><p><?= $e($movement['codigo'].' — '.$movement['nome']) ?></p></div></div><a class="button secondary" href="<?= $e($basePath) ?>/movimentacoes/<?= $isExit?'saida':'entrada' ?>"><?= $isExit?'Registrar outra saída':'Registrar outra entrada' ?></a></div>
+<?php if(isset($_SESSION['entrada_feedback'])): ?><div class="feedback" role="status"><?= $e($_SESSION['entrada_feedback']) ?></div><?php unset($_SESSION['entrada_feedback']);endif; ?>
+<section class="card user-form-card stock-detail m3-card m3-detail"><div class="card-heading"><h2><?= $isExit?'Retirada registrada':'Recebimento registrado' ?></h2><p>Registro imutável. Correções autorizadas utilizam o fluxo de estorno.</p><?php if(\Cogran\Services\AutorizacaoService::allows($permissions??[],'consultar_historico_movimentacoes','PROPRIAS')): ?><a href="<?= $e($basePath) ?>/movimentacoes/historico/detalhes?id=<?= (int)$movement['id'] ?>">Consultar vínculos e ações no histórico</a><?php endif; ?></div><dl class="stock-data">
+<?php if($isExit): ?><div><dt>Tipo</dt><dd>SAÍDA</dd></div><div><dt>Motivo</dt><dd><?= $e($movement['motivo']??'Não informado') ?></dd></div><?php if($movement['justificativa']!==null): ?><div><dt>Justificativa da operação semelhante</dt><dd><?= $e($movement['justificativa']) ?></dd></div><?php endif; ?><?php endif; ?>
+<?php foreach(['quantidade'=>'Quantidade','documento_referencia'=>'Documento','fornecedor'=>'Fornecedor','usuario_id'=>'Operador (ID)','saldo_anterior'=>'Saldo anterior','saldo_posterior'=>'Saldo posterior','situacao'=>'Situação do lançamento'] as $field=>$label): ?><div><dt><?= $e($label) ?></dt><dd><?= $e((string)($movement[$field]??'Não informado')) ?><?= in_array($field,['quantidade','saldo_anterior','saldo_posterior'],true)?' '.$e($movement['sigla']):'' ?></dd></div><?php endforeach; ?>
+<div><dt>Ocorrência (Brasília)</dt><dd><?= $e($local($movement['data_hora_ocorrencia'])) ?></dd></div><div><dt>Registro do servidor (Brasília)</dt><dd><?= $e($local($movement['data_hora_registro'])) ?></dd></div>
+<?php if($money): ?><div><dt>Custo unitário informativo da entrada</dt><dd><?= $movement['custo_unitario']===null?'Não informado':$e($movement['custo_unitario']) ?></dd></div><?php endif; ?>
+<div><dt>Saldo atual derivado</dt><dd><?= $e($stock['saldo'].' '.$movement['sigla']) ?></dd></div><div><dt>Situação atual do estoque</dt><dd><?php $stockStatus=$stock;$stock=$stockStatus['situacao'];require __DIR__.'/../m2/situacao-estoque.php';$stock=$stockStatus; ?></dd></div>
+</dl><p class="form-hint">Os saldos anterior/posterior são os do instante do registro. A situação atual usa saldo e parâmetros vigentes; não é um alerta automático.</p>
+<?php foreach($stock['situacao']['avisos'] as $warning): ?><div class="feedback" role="status"><?= $e($warning) ?></div><?php endforeach; ?>
+</section>
+<?php require __DIR__.'/../layouts/rodape.php'; ?>

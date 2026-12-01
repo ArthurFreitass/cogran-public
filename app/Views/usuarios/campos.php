@@ -1,0 +1,6 @@
+    <div class="user-form-grid">
+      <?php foreach([['nome','Nome',120,true],['login','Identificador de login',60,true],['email','E-mail (opcional)',150,false],['matricula','Matrícula (opcional)',30,false]] as [$key,$label,$limit,$required]): ?>
+      <div class="field"><label for="<?= $key ?>"><?= $label ?></label><div class="input-wrap"><input id="<?= $key ?>" name="<?= $key ?>" type="<?= $key==='email'?'email':'text' ?>" maxlength="<?= $limit ?>" value="<?= $e($values[$key]??'') ?>" <?= $required?'required':'' ?> <?= isset($error)?'aria-describedby="cadastro-erro"':($key==='login'&&!empty($loginLocked)?'aria-describedby="login-vinculado"':'') ?> autocomplete="off" <?= $key==='login' && !empty($loginLocked)?'readonly':'' ?>></div></div>
+      <?php endforeach; ?>
+    </div>
+    <div class="field"><label for="cargo_id">Cargo</label><select id="cargo_id" name="cargo_id" required <?= isset($error)?'aria-describedby="cadastro-erro"':'' ?>><option value="">Selecione um cargo</option><?php foreach($roles as $role): ?><option value="<?= (int)$role['id'] ?>" <?= (string)($values['cargo_id']??'')===(string)$role['id']?'selected':'' ?>><?= $e($role['nome']) ?></option><?php endforeach; ?></select></div>

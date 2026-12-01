@@ -1,0 +1,32 @@
+<?php
+declare(strict_types=1);
+require __DIR__.'/../support/memoria_m5.php';
+use Cogran\Services\{ProducaoService,ParametroConsumoService,ConsumoService,ConflitoEdicaoException};
+use Cogran\Repositories\ConsumoRepository;
+[$p,,$policy]=memoriaM5();$key=bin2hex(random_bytes(24));$checks=0;
+$check=static function(bool $ok,string $why)use(&$checks):void{if(!$ok)throw new RuntimeException($why);$checks++;};
+$sup=m4User($p,6);$manager=m4User($p,4);$s=new ProducaoService($p,$policy);$params=new ParametroConsumoService($p,$policy);
+$p->exec("INSERT INTO insumo(codigo,nome,categoria_id,unidade_medida_id,ativo,criado_em) VALUES('INGREDIENTE-SINTETICO','Ingrediente sem vínculo produtivo',1,1,1,'2025-01-01')");$other=(int)$p->lastInsertId();
+$params->save(1,1,m5ParameterInput($params,1,1,$key),$key);
+$repo=new ConsumoRepository($p);$check(count($repo->items())===2&&count($repo->productionItems())===1,'Catálogo preservado; vínculo não inferido da categoria');
+$id=$s->save($sup,m5ProductionInput($s,$sup,$key),$key);$f=$s->detail($manager,$id,$key);
+$check(count($f['preview'])===1,'Prévia e confirmação usam o mesmo conjunto');
+$r=$s->confirm($manager,$id,['_versao'=>$f['version'],'confirmar'=>'1'],$key);
+$check(!$r['pending'],'Material nunca vinculado não bloqueia');
+$check((int)$p->query('SELECT COUNT(*) FROM calculo_consumo')->fetchColumn()===1,'Somente vínculo gera cálculo');
+$check((int)$p->query('SELECT COUNT(*) FROM movimentacao WHERE calculo_consumo_id IS NOT NULL')->fetchColumn()===1,'Uma baixa por cálculo');
+$snapshot=$p->query('SELECT fotografia FROM calculo_consumo')->fetchColumn();
+$id2=$s->save($sup,m5ProductionInput($s,$sup,$key,['identificacao'=>'VINCULO-SEM-VIGENCIA']),$key);$stale=$s->detail($manager,$id2,$key);
+$params->save(1,$other,m5ParameterInput($params,1,$other,$key,['vigencia_inicio'=>'2026-11-21']),$key);
+$rejected=false;try{$s->confirm($manager,$id2,['_versao'=>$stale['version'],'confirmar'=>'1'],$key);}catch(ConflitoEdicaoException $e){$rejected=true;}
+$check($rejected,'Novo vínculo invalida formulário antigo');
+$before=(int)$p->query('SELECT COUNT(*) FROM movimentacao')->fetchColumn();$f=$s->detail($manager,$id2,$key);$r=$s->confirm($manager,$id2,['_versao'=>$f['version'],'confirmar'=>'1'],$key);
+$check($r['pending'],'Vinculado sem parâmetro vigente permanece pendente');
+$check((int)$p->query('SELECT COUNT(*) FROM movimentacao')->fetchColumn()===$before,'D16 impede baixa parcial do lote');
+$pending=json_decode($p->query('SELECT pendencias_calculo FROM registro_producao WHERE id='.$id2)->fetchColumn(),true);
+$check((int)$pending[0]['insumo_id']===$other&&$pending[0]['motivo']==='Parâmetro vigente ausente','RN047 preservada para vínculo sem vigência');
+$check($snapshot===$p->query('SELECT fotografia FROM calculo_consumo WHERE registro_producao_id='.$id)->fetchColumn(),'Snapshot anterior preservado');
+$ce=new ConsumoService($p,$policy);$f=$ce->form($manager,$key);$ce->save($manager,['_versao'=>$f['version'],'insumo_id'=>'1','fonte'=>'INFORMADO_DIRETO','periodo_inicio'=>'2026-11-20','periodo_fim'=>'2026-11-20','lote_producao_id'=>(string)$id,'quantidade'=>'1.60','confirmar'=>'1'],$key);
+$check((int)$p->query('SELECT COUNT(*) FROM movimentacao')->fetchColumn()===$before,'Efetivo não baixa novamente');
+$check(count($repo->items())===2,'Nenhum insumo inativado');
+echo "Elegibilidade RF034: $checks verificações aprovadas; 0 reprovadas (SQLite isolado).\n";

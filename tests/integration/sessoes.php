@@ -1,0 +1,66 @@
+<?php
+declare(strict_types=1);
+require dirname(__DIR__).'/support/memoria_m1.php';
+use Cogran\Services\AutenticacaoService;
+use Cogran\Controllers\AuthController;
+use Cogran\Core\ErrorHandler;
+
+[$pdo,$password,$policy]=memoriaM1();
+$now=2000000000;
+$auth=new AutenticacaoService($pdo,$policy,static function()use(&$now):int{return $now;});
+$checks=0;
+$check=static function(bool $ok,string $label)use(&$checks):void{if(!$ok)throw new RuntimeException($label);$checks++;};
+ob_start();
+$check($auth->status(null)===null,'Cookie/token ausente');
+foreach(['', 'invalido', str_repeat('g',64),str_repeat('a',64)] as $invalid) $check($auth->status($invalid)===null,'ID/token inválido ou inexistente');
+$token=$auth->login('admin-fixture',$password);
+$before=$pdo->query('SELECT ultima_atividade_em,expira_em FROM sessao ORDER BY id DESC LIMIT 1')->fetch();
+$now+=120;
+$state=$auth->status($token);
+$check($state!==null && $state->expiraEm===$now+1680,'Consulta retorna prazo restante real');
+$check($before===$pdo->query('SELECT ultima_atividade_em,expira_em FROM sessao ORDER BY id DESC LIMIT 1')->fetch(),'Consulta não renova atividade');
+$controller=new AuthController('/cogran/public',$policy,$auth);
+$_SESSION=['auth_token'=>$token,'csrf'=>'csrf-ficticio'];$_POST=['_csrf'=>'csrf-ficticio'];
+ob_start();$controller->sessionStatus();$json=json_decode(ob_get_clean(),true);
+$check($json['sucesso']===true && array_keys($json)===['sucesso','segundosRestantes'],'Endpoint de estado não expõe identidade nem tokens');
+$check($before===$pdo->query('SELECT ultima_atividade_em,expira_em FROM sessao ORDER BY id DESC LIMIT 1')->fetch(),'Endpoint não renova a sessão');
+ob_start();$controller->renew();$json=json_decode(ob_get_clean(),true);
+$check($json['sucesso']===true,'Renovação válida');
+$check($pdo->query('SELECT ultima_atividade_em FROM sessao ORDER BY id DESC LIMIT 1')->fetchColumn()===gmdate('Y-m-d H:i:s',$now),'Renovação grava atividade');
+$last=$pdo->query('SELECT ultima_atividade_em FROM sessao ORDER BY id DESC LIMIT 1')->fetchColumn();
+$now+=1;$_POST=['_csrf'=>'errado'];ob_start();$controller->renew();ob_end_clean();
+$check(http_response_code()===403,'Renovação inválida recusada');
+$check($last===$pdo->query('SELECT ultima_atividade_em FROM sessao ORDER BY id DESC LIMIT 1')->fetchColumn(),'CSRF inválido não renova');
+$now+=1800;$_POST=['_csrf'=>'csrf-ficticio'];ob_start();$controller->renew();ob_end_clean();
+$check(http_response_code()===401,'Renovação após expirar recusada');
+$check($auth->status($token)===null,'Sessão expirada não reutilizada');
+$token=$auth->login('admin-fixture',$password);
+$auth->logout($token);
+$check($auth->status($token)===null && $auth->current($token)===null,'Logout/reutilização');
+$_SESSION=['auth_token'=>$token];ob_start();$controller->sessionStatus();ob_end_clean();
+$check(http_response_code()===401,'Estado de sessão encerrada negado');
+$token=$auth->login('admin-fixture',$password);
+$pdo->exec("UPDATE sessao SET encerrada_em='2033-05-18 03:33:20',motivo_encerramento='LOGOUT' WHERE encerrada_em IS NULL");
+$check($auth->status($token)===null,'Revogada não autoriza');
+$token=$auth->login('admin-fixture',$password);
+$now+=43190;
+// Só na fixture: manter atividade perto do teto para testar a renovação no limite absoluto.
+$pdo->prepare('UPDATE sessao SET ultima_atividade_em=?,expira_em=? WHERE encerrada_em IS NULL')->execute([gmdate('Y-m-d H:i:s',$now),gmdate('Y-m-d H:i:s',$now+10)]);
+$check($auth->current($token)->expiraEm===$now+10,'Renovação limitada a 12h');
+$now+=10;$check($auth->status($token)===null,'Limite absoluto exato');
+$token=$auth->login('admin-fixture',$password);
+$pdo->exec('UPDATE usuario SET ativo=0');$check($auth->status($token)===null,'Usuário inativo revoga');
+$pdo->exec('UPDATE usuario SET ativo=1');
+$token=$auth->login('admin-fixture',$password);
+$pdo->exec('DELETE FROM cargo_permissao WHERE permissao_id=1'); // Somente memória.
+$_SESSION=['auth_token'=>$token];ob_start();$controller->dashboard();ob_end_clean();
+$check(http_response_code()===403,'Permissão removida negada no backend; HTTP observado: '.http_response_code());
+$other=$auth->login('admin-fixture',$password);
+$check($auth->changePassword($token,$password,bin2hex(random_bytes(16))),'Troca válida');
+$check($auth->status($token)===null && $auth->status($other)===null,'Todas as abas/sessões antigas revogadas pela troca');
+$pdo->falharConexao=true;
+try{$auth->current($token);throw new RuntimeException('Falha concedeu acesso');}catch(PDOException $e){$check(true,'Banco indisponível falha fechado');}
+ob_start();ErrorHandler::handle(new PDOException('detalhe-ficticio-privado'));$body=ob_get_clean();
+$check(http_response_code()===500 && strpos($body,'detalhe-ficticio-privado')===false,'Erro não revela detalhes');
+ob_end_clean();
+echo "Sessões isoladas: $checks verificações aprovadas; sem MariaDB.\n";

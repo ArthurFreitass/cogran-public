@@ -1,0 +1,84 @@
+# Configurações exclusivas de cada instalação
+/config/app.php
+/config/database.php
+/config/demo.local.php
+.env
+.env.*
+!.env.example
+# Dados de execução: manter somente marcadores vazios
+/storage/**
+!/storage/**/
+!/storage/**/.gitkeep
+# Artefatos locais e dependências não versionadas
+/dist/
+/vendor/
+/node_modules/
+/coverage/
+/artifacts/
+/test-results/
+/cache/
+/tmp/
+/temp/
+/backups/
+/dumps/
+/cogran.sql
+/cogran_demo.sql
+/database/demo/snapshot.sql
+cogran_pre_*.sql
+cogran_demo_*.sql
+backup_*.sql
+dump_*.sql
+*_backup.sql
+*_dump.sql
+*.log
+*.bak
+*.backup
+*.dump
+*.sql.gz
+*.sql.zip
+*.sqlite
+*.sqlite3
+*.sqlite-journal
+*.db
+*.zip
+*.7z
+*.tar
+*.gz
+sess_*
+estado.json
+*.dpapi
+*.key
+*.pem
+# IDE e sistema operacional
+/.idea/
+/.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+*~
+
+# Relatórios de preparação e configurações privadas adicionais
+/REVISAO-PUBLICACAO.md
+/REVISAO-*.md
+/AUDITORIA-*.md
+/relatorio-*.md
+/resultado-*.json
+/config/*.local.php
+/config/*.private.php
+*.tmp
+*.temp
+*.cache
+*.pid
+*.out
+*.err
+*.pfx
+*.p12
+# Primeira distribuição: somente estes quatro SQL são candidatos.
+# Revisar esta lista explicitamente se houver novas migrações ou verificadores.
+*.sql
+!/database/schema.sql
+!/database/seeds.sql
+!/database/verificacoes/estrutura.sql
+!/database/verificacoes/integridade.sql
